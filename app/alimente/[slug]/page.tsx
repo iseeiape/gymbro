@@ -67,7 +67,7 @@ export default function AlimentPage({ params }: { params: Promise<{ slug: string
             {portiiCalculate.map((p, i) => (
               <div key={i} className="bg-white/5 border border-white/10 rounded-xl p-4 flex justify-between items-center">
                 <div>
-                  <div className="font-medium">{p.name} ({p.grams}g)</div>
+                  <div className="font-medium">{/\(\d+\s?g\)/.test(p.name) ? p.name : `${p.name} (${p.grams}g)`}</div>
                   <div className="text-white/50 text-sm">{p.protein}g proteină • {p.carbs}g carbo • {p.fat}g grăsimi</div>
                 </div>
                 <div className="text-blue-400 font-bold text-lg">{p.calories} kcal</div>
