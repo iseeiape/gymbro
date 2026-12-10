@@ -7,8 +7,9 @@ export const metadata: Metadata = {
   description: 'GymBro.ro este platforma de fitness creată de pasionați pentru pasionați. Calculatoare gratuite, programe personalizate și ghiduri bazate pe știință pentru comunitatea din România.',
   alternates: { canonical: 'https://gymbro.ro/despre' },
   openGraph: {
+    images: ["/og-default.png"],
     title: 'Despre GymBro.ro',
-    description: 'Platforma de fitness #1 în România — creat de pasionați pentru pasionați.',
+    description: 'Calculatoare fitness gratuite, programe de antrenament și ghiduri de nutriție, în română.',
     url: 'https://gymbro.ro/despre',
     type: 'website',
   },

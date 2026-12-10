@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   description: 'Găsește planul alimentar perfect pentru tine: diete de slăbit, masă musculară, definire, forță și energie. 100+ planuri personalizate cu meniuri, macro-uri și sfaturi practice.',
   alternates: { canonical: 'https://gymbro.ro/diete' },
   openGraph: {
+    images: ["/og-default.png"],
     title: 'Diete Personalizate pentru Fiecare Obiectiv | GymBro.ro',
     description: '100+ planuri alimentare personalizate: slăbit, masă musculară, definire, forță și energie.',
     url: 'https://gymbro.ro/diete',

@@ -2,12 +2,13 @@ import { Metadata } from 'next'
 
 export const metadata: Metadata = {
   title: 'Calculator Calorii Gratuit | BMR, TDEE, Macros - GymBro.ro',
-  description: 'Calculează-ți BMR, TDEE și macronutrienții (proteine, carbohidrați, grăsimi) gratuit. Adaptat pentru slăbire, menținere și masă musculară. Folosit de 12.500+ utilizatori din România.',
+  description: 'Calculează-ți BMR, TDEE și macronutrienții (proteine, carbohidrați, grăsimi) gratuit. Adaptat pentru slăbire, menținere și masă musculară. Pentru România.',
   keywords: 'calculator calorii, BMR calculator, TDEE calculator, macronutrienti, calorii zilnice, slabire, masa musculara, nutritie, fitness romania',
   alternates: {
     canonical: 'https://gymbro.ro/calculator',
   },
   openGraph: {
+    images: ["/og-default.png"],
     title: 'Calculator Calorii Gratuit | BMR, TDEE, Macros - GymBro.ro',
     description: 'Calculează-ți BMR, TDEE și macronutrienții gratuit. Adaptat pentru obiectivul tău fitness.',
     url: 'https://gymbro.ro/calculator',
@@ -18,7 +19,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Calculator Calorii Gratuit | BMR, TDEE, Macros - GymBro.ro',
-    description: 'Calculează-ți BMR, TDEE și macronutrienții gratuit. 12.500+ utilizatori activi!',
+    description: 'Calculează-ți BMR, TDEE și macronutrienții gratuit.',
   },
 }
 

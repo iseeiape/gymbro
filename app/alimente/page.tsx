@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   description: 'Baza de date cu valorile nutriționale pentru peste 200 de alimente comune. Calorii, proteine, carbohidrați și grăsimi la 100g pentru carne, lactate, legume, fructe și mai mult.',
   alternates: { canonical: 'https://gymbro.ro/alimente' },
   openGraph: {
+    images: ["/og-default.png"],
     title: 'Calorii Alimente | Tabele Nutriționale Complete | GymBro.ro',
     description: 'Valorile nutriționale complete pentru 200+ alimente. Date corecte, tabele clare, calorii per porție.',
     url: 'https://gymbro.ro/alimente',

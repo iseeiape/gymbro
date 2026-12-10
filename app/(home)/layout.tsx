@@ -11,10 +11,10 @@ export const metadata: Metadata = {
     url: "https://gymbro.ro",
     images: [
       {
-        url: "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1200&h=630&fit=crop",
+        url: "/og-default.png",
         width: 1200,
         height: 630,
-        alt: "GymBro - Platforma Fitness România",
+        alt: "GymBro.ro – antrenament, nutriție și calculatoare fitness",
       },
     ],
   },
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "GymBro.ro - Platforma de Fitness All-in-One din România",
     description: "Calculator calorii gratuit, programe personalizate și meal prep. Creat pentru România. 💪",
-    images: ["https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1200&h=630&fit=crop"],
+    images: ["/og-default.png"],
   },
   alternates: {
     canonical: "https://gymbro.ro",

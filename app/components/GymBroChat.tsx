@@ -71,8 +71,12 @@ export function GymBroChat() {
         }),
       })
 
+      const data = await response.json().catch(() => ({}))
+      if (response.status === 429 && data.error) {
+        setMessages(prev => [...prev, { role: 'assistant', content: data.error }])
+        return
+      }
       if (!response.ok) throw new Error('API error')
-      const data = await response.json()
 
       setMessages(prev => [...prev, { role: 'assistant', content: data.message }])
     } catch {

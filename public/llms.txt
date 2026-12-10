@@ -1,18 +1,23 @@
 # GymBro.ro
 
-> GymBro.ro este cea mai completă platformă gratuită de fitness din România. Oferă calculator de calorii, generator de programe de antrenament personalizate și planuri meal prep săptămânale.
+> GymBro.ro este un site gratuit de fitness în limba română: calculatoare (calorii/TDEE, IMC, 1RM, body fat, apă), generator de programe de antrenament, planuri meal prep, ghiduri de exerciții, valori nutriționale pentru alimente și articole despre antrenament și nutriție.
 
 ## Tool-uri disponibile
 
 - [Calculator Calorii](https://gymbro.ro/calculator): Calculează BMR, TDEE și macronutrienți (proteine, carbohidrați, grăsimi) pe baza datelor personale și obiectivului fitness.
 - [Generator Program Antrenament](https://gymbro.ro/program-antrenament): Generează programe personalizate bazate pe nivel experiență, obiectiv, echipament disponibil și număr de zile pe săptămână.
 - [Generator Meal Prep](https://gymbro.ro/meal-prep): Creează planuri alimentare săptămânale cu listă de cumpărături, adaptat bugetului și preferințelor alimentare din România.
+- [Calculator IMC](https://gymbro.ro/imc), [Calculator 1RM](https://gymbro.ro/calculator-1rm), [Body Fat %](https://gymbro.ro/body-fat), [Greutate ideală](https://gymbro.ro/greutate-ideala), [Necesar apă](https://gymbro.ro/calculator-apa)
+
+## Conținut
+
+- [Blog](https://gymbro.ro/blog): ghiduri de antrenament, nutriție și meal prep
+- [Exerciții pe grupe musculare](https://gymbro.ro/exercitii)
+- [Valori nutriționale alimente](https://gymbro.ro/alimente)
+- [Diete explicate](https://gymbro.ro/diete)
 
 ## Despre platformă
 
-- Utilizatori activi: 12,500+
-- Programe generate: 47,000+
-- Rating: 4.9/5
 - Limbă: Română
 - Țară: România
 - Gratuit: Da, toate tool-urile sunt 100% gratuite

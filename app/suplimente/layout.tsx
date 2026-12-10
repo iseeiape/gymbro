@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   keywords: 'suplimente ieftine romania, proteina ieftina, creatina pret, comparator suplimente, myprotein romania, emag suplimente fitness',
   alternates: { canonical: 'https://gymbro.ro/suplimente' },
   openGraph: {
+    images: ["/og-default.png"],
     title: 'Cele Mai Ieftine Suplimente Fitness din România',
     description: 'Compară prețuri de la Myprotein, eMAG, Olimp, iHerb și mai multe.',
     url: 'https://gymbro.ro/suplimente',

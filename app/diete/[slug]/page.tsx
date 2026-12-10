@@ -2,8 +2,9 @@ import { dietPages } from '../data'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 
-export default function DietPage({ params }: { params: { slug: string } }) {
-  const page = dietPages.find(p => p.slug === params.slug)
+export default async function DietPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params
+  const page = dietPages.find(p => p.slug === slug)
   if (!page) notFound()
 
   return (

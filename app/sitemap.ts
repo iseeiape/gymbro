@@ -1,74 +1,81 @@
 import { MetadataRoute } from "next";
-import articles from "../data/articles.json";
+import { getAllPosts } from "@/lib/mdx";
 import { exercisePages } from "./exercitii/data";
 import { alimentPages } from "./alimente/data";
 import { dietPages } from "./diete/data";
 
+const baseUrl = "https://gymbro.ro";
+
+// Paginile statice indexabile. /termeni și /confidentialitate sunt noindex, deci nu intră aici.
+// Nu punem lastModified unde nu avem o dată reală: o dată falsă (new Date() la fiecare build)
+// îl învață pe Google să ignore câmpul pe tot site-ul.
+const staticPaths = [
+  "/",
+  "/calculator",
+  "/program-antrenament",
+  "/meal-prep",
+  "/imc",
+  "/greutate-ideala",
+  "/calculator-1rm",
+  "/calculator-apa",
+  "/body-fat",
+  "/rest-timer",
+  "/progress",
+  "/suplimente",
+  "/quiz-suplimente",
+  "/gymbro-ai",
+  "/blog",
+  "/exercitii",
+  "/alimente",
+  "/diete",
+  "/rpe-guide",
+  "/yoga",
+  "/yoga/yoga-incepatori",
+  "/yoga/yoga-flexibilitate",
+  "/yoga/yoga-stres",
+  "/yoga/yoga-slabire",
+  "/meditatie",
+  "/meditatie/box-breathing",
+  "/meditatie/respiratie-4-7-8",
+  "/meditatie/body-scan",
+  "/meditatie/morning-meditation",
+  "/meditatie/sleep-meditation",
+  "/resurse/ghid-sala",
+  "/resurse/cheat-sheet",
+  "/resurse/plan-alimentar",
+  "/despre",
+  "/faq",
+  "/contact",
+];
+
+function toDate(value: string): Date | undefined {
+  const d = new Date(value);
+  return Number.isNaN(d.getTime()) ? undefined : d;
+}
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://gymbro.ro";
+  const posts = getAllPosts();
+  const newestPost = posts
+    .map((p) => toDate(p.updatedAt))
+    .filter((d): d is Date => !!d)
+    .sort((a, b) => b.getTime() - a.getTime())[0];
 
-  const staticPages: { url: string; priority: number; changeFrequency: MetadataRoute.Sitemap[number]['changeFrequency'] }[] = [
-    { url: "/", priority: 1.0, changeFrequency: "weekly" },
-    { url: "/calculator", priority: 0.9, changeFrequency: "monthly" },
-    { url: "/program-antrenament", priority: 0.9, changeFrequency: "monthly" },
-    { url: "/meal-prep", priority: 0.9, changeFrequency: "monthly" },
-    { url: "/blog", priority: 0.8, changeFrequency: "daily" },
-    { url: "/imc", priority: 0.8, changeFrequency: "monthly" as const },
-    { url: "/greutate-ideala", priority: 0.8, changeFrequency: "monthly" as const },
-    { url: "/calculator-1rm", priority: 0.8, changeFrequency: "monthly" as const },
-    { url: "/rest-timer", priority: 0.8, changeFrequency: "monthly" as const },
-    { url: "/calculator-apa", priority: 0.8, changeFrequency: "monthly" as const },
-    { url: "/body-fat", priority: 0.8, changeFrequency: "monthly" as const },
-    { url: "/progress", priority: 0.7, changeFrequency: "monthly" },
-    { url: "/rpe-guide", priority: 0.7, changeFrequency: "monthly" },
-    { url: "/yoga", priority: 0.7, changeFrequency: "weekly" },
-    { url: "/meditatie", priority: 0.7, changeFrequency: "weekly" },
-    { url: "/suplimente", priority: 0.9, changeFrequency: "weekly" as const },
-    { url: "/gymbro-ai", priority: 0.9, changeFrequency: "weekly" as const },
-    { url: "/quiz-suplimente", priority: 0.9, changeFrequency: "weekly" as const },
-    { url: "/despre", priority: 0.6, changeFrequency: "monthly" as const },
+  const staticUrls: MetadataRoute.Sitemap = staticPaths.map((path) => ({
+    url: path === "/" ? baseUrl : `${baseUrl}${path}`,
+    ...(path === "/blog" && newestPost ? { lastModified: newestPost } : {}),
+  }));
+
+  // Articolele vin din aceeași sursă ca ruta /blog/[slug] (content/blog/*.mdx)
+  const blogUrls: MetadataRoute.Sitemap = posts.map((post) => ({
+    url: `${baseUrl}/blog/${post.slug}`,
+    lastModified: toDate(post.updatedAt),
+  }));
+
+  const programmatic: MetadataRoute.Sitemap = [
+    ...exercisePages.map((p) => ({ url: `${baseUrl}/exercitii/${p.slug}` })),
+    ...alimentPages.map((p) => ({ url: `${baseUrl}/alimente/${p.slug}` })),
+    ...dietPages.map((p) => ({ url: `${baseUrl}/diete/${p.slug}` })),
   ];
 
-  const blogArticles = (articles as any[]).map((article) => ({
-    url: `${baseUrl}/blog/${article.slug}`,
-    lastModified: new Date(article.updatedAt),
-    changeFrequency: "daily" as const,
-    priority: 0.7,
-  }));
-
-  const exerciseUrls = exercisePages.map((page) => ({
-    url: `${baseUrl}/exercitii/${page.slug}`,
-    lastModified: new Date(),
-    changeFrequency: "monthly" as const,
-    priority: 0.7,
-  }));
-
-  const alimentUrls = alimentPages.map((page) => ({
-    url: `${baseUrl}/alimente/${page.slug}`,
-    lastModified: new Date(),
-    changeFrequency: "monthly" as const,
-    priority: 0.8,
-  }));
-
-  const dietUrls = dietPages.map((page) => ({
-    url: `${baseUrl}/diete/${page.slug}`,
-    lastModified: new Date(),
-    changeFrequency: "monthly" as const,
-    priority: 0.8,
-  }));
-
-  return [
-    ...staticPages.map((page) => ({
-      url: `${baseUrl}${page.url}`,
-      lastModified: new Date(),
-      changeFrequency: page.changeFrequency,
-      priority: page.priority,
-    })),
-    { url: `${baseUrl}/alimente`, lastModified: new Date(), changeFrequency: "weekly" as const, priority: 0.9 },
-    { url: `${baseUrl}/diete`, lastModified: new Date(), changeFrequency: "weekly" as const, priority: 0.9 },
-    ...blogArticles,
-    ...exerciseUrls,
-    ...alimentUrls,
-    ...dietUrls,
-  ];
+  return [...staticUrls, ...blogUrls, ...programmatic];
 }

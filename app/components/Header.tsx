@@ -158,15 +158,6 @@ export default function Header() {
         {/* Scrollable Content */}
         <div className="flex-1 overflow-y-auto p-5 space-y-6">
 
-          {/* Stats banner */}
-          <div className="p-3 rounded-xl bg-gradient-to-r from-blue-500/10 to-purple-500/10 border border-white/10">
-            <div className="flex items-center justify-between">
-              <span className="text-sm text-slate-400">Utilizatori activi</span>
-              <span className="text-green-400 font-bold text-sm">12.5K+</span>
-            </div>
-            <div className="text-xs text-slate-500 mt-1">Alătură-te comunității noastre</div>
-          </div>
-
           {/* Main nav */}
           <div>
             <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">

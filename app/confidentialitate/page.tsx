@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowLeft, Shield } from "lucide-react";
+import { CookieSettingsLink } from "../components/CookieConsent";
 
 export default function ConfidentialitatePage() {
   return (
@@ -59,10 +60,12 @@ export default function ConfidentialitatePage() {
           <section className="mb-8">
             <h2 className="text-xl font-bold mb-4">4. Cookie-uri și Tehnologii Similare</h2>
             <p className="text-slate-300 mb-4">
-              Folosim cookie-uri pentru a îmbunătăți experiența utilizatorilor. 
-              Acestea sunt mici fișiere text stocate pe dispozitivul dumneavoastră. 
-              Puteți dezactiva cookie-urile din setările browserului, dar aceasta poate 
-              afecta funcționalitatea site-ului.
+              Site-ul funcționează fără cookie-uri de urmărire. Singurele cookie-uri opționale sunt
+              cele Google Analytics (<code>_ga</code>, <code>_ga_*</code>), care se activează
+              <strong> doar după ce apăsați „Accept”</strong> în bannerul de cookie-uri. Dacă refuzați,
+              scriptul Google Analytics nu se încarcă deloc. Alegerea este salvată local, în browser
+              (<code>localStorage</code>), și o puteți schimba oricând:{' '}
+              <CookieSettingsLink className="text-blue-400 hover:underline" />.
             </p>
           </section>
 

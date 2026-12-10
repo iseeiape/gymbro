@@ -2,12 +2,13 @@ import { Metadata } from 'next'
 
 export const metadata: Metadata = {
   title: 'Generator Program Antrenament Personalizat | GymBro.ro',
-  description: 'Generează un program de antrenament personalizat gratuit: Full Body, Upper/Lower sau PPL. Adaptat pentru nivelul tău, echipament și obiectiv. Folosit de 8.200+ utilizatori.',
+  description: 'Generează un program de antrenament personalizat gratuit: Full Body, Upper/Lower sau PPL. Adaptat pentru nivelul tău, echipament și obiectiv.',
   keywords: 'program antrenament, antrenament personalizat, full body, upper lower split, PPL, program sala, exercitii forta, fitness romania, program incepatori',
   alternates: {
     canonical: 'https://gymbro.ro/program-antrenament',
   },
   openGraph: {
+    images: ["/og-default.png"],
     title: 'Generator Program Antrenament Personalizat | GymBro.ro',
     description: 'Generează gratuit un program de antrenament adaptat pentru tine: Full Body, Upper/Lower sau PPL.',
     url: 'https://gymbro.ro/program-antrenament',
@@ -18,7 +19,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Generator Program Antrenament Personalizat | GymBro.ro',
-    description: 'Generează gratuit un program de antrenament adaptat pentru tine. 8.200+ utilizatori activi!',
+    description: 'Generează gratuit un program de antrenament adaptat pentru tine.',
   },
 }
 

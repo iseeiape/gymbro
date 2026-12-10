@@ -2,12 +2,13 @@ import { Metadata } from 'next'
 
 export const metadata: Metadata = {
   title: 'Meal Prep Planner Gratuit | Plan Alimentar Săptămânal - GymBro.ro',
-  description: 'Creează-ți planul alimentar săptămânal gratuit cu liste de cumpărături și buget calculat în lei. Adaptat pentru supermarketurile din România (Lidl, Kaufland, Carrefour). 5.100+ utilizatori.',
+  description: 'Creează-ți planul alimentar săptămânal gratuit cu liste de cumpărături și buget calculat în lei. Adaptat pentru supermarketurile din România (Lidl, Kaufland, Carrefour).',
   keywords: 'meal prep, plan alimentar, dieta saptamanala, lista cumparaturi, buget mancare, nutritie romania, meal planning, pregatire mancare, dieta sanatoasa',
   alternates: {
     canonical: 'https://gymbro.ro/meal-prep',
   },
   openGraph: {
+    images: ["/og-default.png"],
     title: 'Meal Prep Planner Gratuit | Plan Alimentar Săptămânal - GymBro.ro',
     description: 'Plan alimentar săptămânal gratuit cu liste de cumpărături și buget calculat în lei.',
     url: 'https://gymbro.ro/meal-prep',
@@ -18,7 +19,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Meal Prep Planner Gratuit | Plan Alimentar Săptămânal - GymBro.ro',
-    description: 'Plan alimentar săptămânal cu liste de cumpărături și buget. 5.100+ utilizatori activi!',
+    description: 'Plan alimentar săptămânal cu liste de cumpărături și buget.',
   },
 }
 

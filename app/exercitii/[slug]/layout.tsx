@@ -16,6 +16,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     description: page.metaDescription,
     alternates: { canonical: `https://gymbro.ro/exercitii/${page.slug}` },
     openGraph: {
+      images: ["/og-default.png"],
       title: page.title,
       description: page.metaDescription,
       url: `https://gymbro.ro/exercitii/${page.slug}`,

@@ -8,6 +8,7 @@ export const metadata: Metadata = {
     canonical: 'https://gymbro.ro/body-fat',
   },
   openGraph: {
+    images: ["/og-default.png"],
     title: 'Calculator Grăsime Corporală | GymBro.ro',
     url: 'https://gymbro.ro/body-fat',
     type: 'website',

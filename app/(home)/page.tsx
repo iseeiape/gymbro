@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import { Calculator, Dumbbell, Utensils, TrendingUp, ArrowRight, Star, Zap, Play, ChevronDown, CheckCircle, Activity, Heart, Flame, Award, Scale, Droplets, ShoppingCart, HelpCircle } from "lucide-react";
 import Link from "next/link";
+import { CookieSettingsLink } from "../components/CookieConsent";
 
 // Animated Counter Component
 function AnimatedCounter({ target, suffix = "" }: { target: number; suffix?: string }) {
@@ -31,29 +32,6 @@ function AnimatedCounter({ target, suffix = "" }: { target: number; suffix?: str
 }
 
 
-function TestimonialCard({ name, role, text, rating }: { name: string; role: string; text: string; rating: number }) {
-  return (
-    <div className="p-6 rounded-2xl bg-white/5 border border-white/10 hover:border-white/20 transition-all">
-      <div className="flex gap-1 mb-4">
-        {[...Array(5)].map((_, i) => (
-          <Star key={i} className={`h-4 w-4 ${i < rating ? 'text-yellow-400 fill-yellow-400' : 'text-slate-600'}`} />
-        ))}
-      </div>
-      <p className="text-slate-300 mb-4">"{text}"</p>
-      
-      <div className="flex items-center gap-3">
-        <div className="w-10 h-10 rounded-full bg-gradient-to-r from-blue-500 to-purple-500 flex items-center justify-center font-bold">
-          {name.charAt(0)}
-        </div>
-        <div>
-          <div className="font-medium">{name}</div>
-          <div className="text-sm text-slate-500">{role}</div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 export default function LandingPage() {
   const [email, setEmail] = useState("");
   const [activeTool, setActiveTool] = useState(0);
@@ -67,7 +45,6 @@ export default function LandingPage() {
       color: "from-blue-500 to-cyan-500",
       href: "/calculator",
       status: "Live",
-      users: "12.5K+",
     },
     {
       icon: Dumbbell,
@@ -76,7 +53,6 @@ export default function LandingPage() {
       color: "from-purple-500 to-pink-500",
       href: "/program-antrenament",
       status: "Live",
-      users: "8.2K+",
     },
     {
       icon: Utensils,
@@ -85,7 +61,6 @@ export default function LandingPage() {
       color: "from-green-500 to-emerald-500",
       href: "/meal-prep",
       status: "Live",
-      users: "5.1K+",
     },
     {
       icon: TrendingUp,
@@ -94,7 +69,6 @@ export default function LandingPage() {
       color: "from-orange-500 to-red-500",
       href: "#",
       status: "Coming Soon",
-      users: "—",
     },
     {
       icon: Scale,
@@ -103,7 +77,6 @@ export default function LandingPage() {
       color: "from-blue-500 to-cyan-500",
       href: "/imc",
       status: "Live",
-      users: "Nou",
     },
     {
       icon: Scale,
@@ -112,7 +85,6 @@ export default function LandingPage() {
       color: "from-purple-500 to-pink-500",
       href: "/greutate-ideala",
       status: "Live",
-      users: "Nou",
     },
     {
       icon: Dumbbell,
@@ -121,7 +93,6 @@ export default function LandingPage() {
       color: "from-orange-500 to-red-500",
       href: "/calculator-1rm",
       status: "Live",
-      users: "Nou",
     },
     {
       icon: Activity,
@@ -130,7 +101,6 @@ export default function LandingPage() {
       color: "from-blue-500 to-purple-500",
       href: "/rest-timer",
       status: "Live",
-      users: "Nou",
     },
     {
       icon: Droplets,
@@ -139,7 +109,6 @@ export default function LandingPage() {
       color: "from-cyan-500 to-blue-500",
       href: "/calculator-apa",
       status: "Live",
-      users: "Nou",
     },
     {
       icon: Flame,
@@ -148,39 +117,18 @@ export default function LandingPage() {
       color: "from-orange-500 to-red-500",
       href: "/body-fat",
       status: "Live",
-      users: "Nou",
     },
     {
       icon: ShoppingCart,
       title: "Deals Suplimente 🔥",
-      description: "Compară prețurile suplimentelor fitness din România. Proteină, creatină, omega-3 — cel mai mic preț garantat.",
+      description: "Compară prețurile suplimentelor fitness din România. Proteină, creatină, omega-3 — găsește oferta potrivită.",
       color: "from-orange-500 to-yellow-500",
       href: "/suplimente",
       status: "Live",
-      users: "Nou",
     },
   ];
+  const liveTools = tools.filter((t) => t.status === "Live").length;
 
-  const testimonials = [
-    {
-      name: "Andrei M.",
-      role: "Utilizator GymBro de 3 luni",
-      text: "Am slăbit 12kg folosind calculatorul și meal prep-ul. Cel mai bun tool gratuit din România!",
-      rating: 5,
-    },
-    {
-      name: "Maria K.",
-      role: "Antrenoare personală",
-      text: "Recomand GymBro tuturor clienților mei. Programele sunt profesioniste și adaptate.",
-      rating: 5,
-    },
-    {
-      name: "Cristian D.",
-      role: "Fost începător",
-      text: "Nu știam de unde să încep. GymBro m-a ghidat pas cu pas. Acum am 6 luni de progres!",
-      rating: 5,
-    },
-  ];
 
   const handleToolHover = (idx: number) => {
     setActiveTool(idx);
@@ -188,52 +136,6 @@ export default function LandingPage() {
 
   return (
     <div className="min-h-screen bg-slate-950 text-white">
-      {/* JSON-LD Schema - Organization */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            '@context': 'https://schema.org',
-            '@type': 'Organization',
-            name: 'GymBro.ro',
-            url: 'https://gymbro.ro',
-            logo: 'https://gymbro.ro/logo.png',
-            description: 'Platforma all-in-one fitness #1 în România. Calculator calorii gratuit, programe de antrenament personalizate și meal prep.',
-            inLanguage: 'ro-RO',
-            sameAs: [
-              'https://instagram.com/gymbro.ro',
-              'https://tiktok.com/@gymbro.ro',
-              'https://youtube.com/@gymbro',
-            ],
-          }),
-        }}
-      />
-
-      {/* JSON-LD Schema - WebSite with SearchAction */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            '@context': 'https://schema.org',
-            '@type': 'WebSite',
-            name: 'GymBro.ro',
-            url: 'https://gymbro.ro',
-            inLanguage: 'ro-RO',
-            potentialAction: {
-              '@type': 'SearchAction',
-              target: 'https://gymbro.ro/blog?q={search_term_string}',
-              'query-input': 'required name=search_term_string',
-            },
-          }),
-        }}
-      />
-
-      {/* SEO Hidden Content */}
-      <div className="sr-only">
-        <h1>GymBro - Platforma #1 de Fitness din România</h1>
-        <p>Calculator calorii gratuit, programe de antrenament personalizate, meal prep planner cu liste de cumpărături și buget. Transformă-ți corpul cu GymBro.ro</p>
-      </div>
-
       {/* Hero Section */}
       <section className="relative pt-8 pb-20 px-4 sm:px-6 lg:px-8 overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-b from-blue-900/20 to-transparent pointer-events-none" />
@@ -278,8 +180,8 @@ export default function LandingPage() {
               <div className="text-sm text-slate-500">Gratuit</div>
             </div>
             <div className="text-center">
-              <div className="text-4xl font-bold text-purple-400">47</div>
-              <div className="text-sm text-slate-500">K+ Programe Generate</div>
+              <div className="text-4xl font-bold text-purple-400">{liveTools}</div>
+              <div className="text-sm text-slate-500">Tool-uri Gratuite</div>
             </div>
             <div className="text-center">
               <div className="text-4xl font-bold text-pink-400">Fără</div>
@@ -302,7 +204,7 @@ export default function LandingPage() {
               Tot Ce Ai Nevoie pentru Fitness
             </h2>
             <p className="text-slate-400 max-w-2xl mx-auto">
-              4 tool-uri profesioniste, 100% gratuite. Fără card, fără abonament ascuns.
+              {liveTools} tool-uri gratuite. Fără card, fără abonament ascuns.
             </p>
           </div>
           
@@ -326,7 +228,6 @@ export default function LandingPage() {
                         <span className="text-xs font-medium text-green-400 bg-green-400/10 px-2 py-1 rounded-full">
                           Live
                         </span>
-                        <div className="text-xs text-slate-500 mt-1">{tool.users} users</div>
                       </>
                     ) : (
                       <span className="text-xs font-medium text-amber-400 bg-amber-400/10 px-2 py-1 rounded-full">
@@ -343,22 +244,6 @@ export default function LandingPage() {
                   Începe acum <ArrowRight className="ml-1 h-4 w-4" />
                 </div>
               </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Social Proof / Testimonials */}
-      <section className="px-4 py-20 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-12">
-            <span className="text-yellow-400 font-medium">TESTIMONIALE</span>
-            <h2 className="text-3xl md:text-4xl font-bold mt-2">Ce Spun Utilizatorii</h2>
-          </div>
-          
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {testimonials.map((t, idx) => (
-              <TestimonialCard key={idx} {...t} />
             ))}
           </div>
         </div>
@@ -419,8 +304,7 @@ export default function LandingPage() {
             </h2>
             
             <p className="text-slate-400 mb-8 max-w-xl mx-auto">
-              Alătură-te celor care își transformă corpul cu GymBro. 
-              Acces instant la toate tool-urile, 100% gratuit.
+              Acces instant la toate tool-urile, 100% gratuit, fără cont.
             </p>
             
             <Link 
@@ -459,7 +343,7 @@ export default function LandingPage() {
                 <span className="font-bold text-xl">GymBro</span>
               </div>
               <p className="text-sm text-slate-500">
-                Platforma #1 de fitness din România. Calculator calorii, programe personalizate și meal prep.
+                Calculatoare fitness gratuite, programe de antrenament și ghiduri de nutriție, în română.
               </p>
             </div>
             
@@ -490,6 +374,7 @@ export default function LandingPage() {
                 <li><Link href="/termeni" className="hover:text-white transition-colors">Termeni și Condiții</Link></li>
                 <li><Link href="/confidentialitate" className="hover:text-white transition-colors">Politica de Confidențialitate</Link></li>
                 <li><Link href="/contact" className="hover:text-white transition-colors">Contact</Link></li>
+                <li><CookieSettingsLink className="hover:text-white transition-colors" /></li>
               </ul>
             </div>
           </div>

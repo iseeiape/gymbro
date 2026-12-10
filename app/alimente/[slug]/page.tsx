@@ -2,9 +2,11 @@
 import { alimentPages } from '../data'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
+import { use } from 'react'
 
-export default function AlimentPage({ params }: { params: { slug: string } }) {
-  const page = alimentPages.find(p => p.slug === params.slug)
+export default function AlimentPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = use(params)
+  const page = alimentPages.find(p => p.slug === slug)
   if (!page) notFound()
 
   const portiiCalculate = page.portionSizes.map(p => ({

@@ -30,10 +30,10 @@ export const dietPages: DietPage[] = [
     "objectiveName": "Slăbit Sustenabil",
     "profile": "incepatori",
     "profileName": "Pentru Începători",
-    "title": "Plan Alimentar pentru Pentru Începători — Slăbit Sustenabil | GymBro.ro",
-    "metaDescription": "Plan alimentar slăbit sustenabil pentru pentru începători. 1400-1700 kcal pe zi. Slăbești sănătos și sustenabil cu alimente nutritive și un deficit caloric o...",
-    "h1": "Plan Alimentar pentru Pentru Începători — Slăbit Sustenabil",
-    "intro": "Acest plan de Slăbit Sustenabil este special conceput pentru pentru începători. Cu un interval caloric de 1400-1700 kcal pe zi, vei crea deficitul necesar pentru a pierde grăsime sustenabil. Proteinele ridicate și alimentele nutritive te vor menține sătul și plin de energie.",
+    "title": "Plan Alimentar pentru Începători — Slăbit Sustenabil | GymBro.ro",
+    "metaDescription": "Plan alimentar slăbit sustenabil pentru începători. 1400-1700 kcal pe zi. Slăbești sănătos și sustenabil cu alimente nutritive și un deficit caloric o...",
+    "h1": "Plan Alimentar pentru Începători — Slăbit Sustenabil",
+    "intro": "Acest plan de Slăbit Sustenabil este special conceput pentru începători. Cu un interval caloric de 1400-1700 kcal pe zi, vei crea deficitul necesar pentru a pierde grăsime sustenabil. Proteinele ridicate și alimentele nutritive te vor menține sătul și plin de energie.",
     "calories": {
       "min": 1400,
       "max": 1700
@@ -321,10 +321,10 @@ export const dietPages: DietPage[] = [
     "objectiveName": "Slăbit pentru Femei",
     "profile": "femei",
     "profileName": "Pentru Femei",
-    "title": "Plan Alimentar pentru Pentru Femei — Slăbit pentru Femei | GymBro.ro",
-    "metaDescription": "Plan alimentar slăbit pentru femei pentru pentru femei. 1300-1600 kcal pe zi. Slăbești sănătos și sustenabil cu alimente nutritive și un deficit caloric optim.",
-    "h1": "Plan Alimentar pentru Pentru Femei — Slăbit pentru Femei",
-    "intro": "Acest plan de Slăbit pentru Femei este special conceput pentru pentru femei. Cu un interval caloric de 1300-1600 kcal pe zi, vei crea deficitul necesar pentru a pierde grăsime sustenabil. Proteinele ridicate și alimentele nutritive te vor menține sătul și plin de energie.",
+    "title": "Plan Alimentar pentru Femei — Slăbit pentru Femei | GymBro.ro",
+    "metaDescription": "Plan alimentar slăbit pentru femei pentru femei. 1300-1600 kcal pe zi. Slăbești sănătos și sustenabil cu alimente nutritive și un deficit caloric optim.",
+    "h1": "Plan Alimentar pentru Femei — Slăbit pentru Femei",
+    "intro": "Acest plan de Slăbit pentru Femei este special conceput pentru femei. Cu un interval caloric de 1300-1600 kcal pe zi, vei crea deficitul necesar pentru a pierde grăsime sustenabil. Proteinele ridicate și alimentele nutritive te vor menține sătul și plin de energie.",
     "calories": {
       "min": 1300,
       "max": 1600
@@ -418,10 +418,10 @@ export const dietPages: DietPage[] = [
     "objectiveName": "Slăbit pentru Bărbați",
     "profile": "barbati",
     "profileName": "Pentru Bărbați",
-    "title": "Plan Alimentar pentru Pentru Bărbați — Slăbit pentru Bărbați | GymBro.ro",
-    "metaDescription": "Plan alimentar slăbit pentru bărbați pentru pentru bărbați. 1800-2200 kcal pe zi. Slăbești sănătos și sustenabil cu alimente nutritive și un deficit caloric ...",
-    "h1": "Plan Alimentar pentru Pentru Bărbați — Slăbit pentru Bărbați",
-    "intro": "Acest plan de Slăbit pentru Bărbați este special conceput pentru pentru bărbați. Cu un interval caloric de 1800-2200 kcal pe zi, vei crea deficitul necesar pentru a pierde grăsime sustenabil. Proteinele ridicate și alimentele nutritive te vor menține sătul și plin de energie.",
+    "title": "Plan Alimentar pentru Bărbați — Slăbit pentru Bărbați | GymBro.ro",
+    "metaDescription": "Plan alimentar slăbit pentru bărbați pentru bărbați. 1800-2200 kcal pe zi. Slăbești sănătos și sustenabil cu alimente nutritive și un deficit caloric ...",
+    "h1": "Plan Alimentar pentru Bărbați — Slăbit pentru Bărbați",
+    "intro": "Acest plan de Slăbit pentru Bărbați este special conceput pentru bărbați. Cu un interval caloric de 1800-2200 kcal pe zi, vei crea deficitul necesar pentru a pierde grăsime sustenabil. Proteinele ridicate și alimentele nutritive te vor menține sătul și plin de energie.",
     "calories": {
       "min": 1800,
       "max": 2200
@@ -1388,10 +1388,10 @@ export const dietPages: DietPage[] = [
     "objectiveName": "Slăbit pentru Sportivi",
     "profile": "sportivi",
     "profileName": "Pentru Sportivi",
-    "title": "Plan Alimentar pentru Pentru Sportivi — Slăbit pentru Sportivi | GymBro.ro",
-    "metaDescription": "Plan alimentar slăbit pentru sportivi pentru pentru sportivi. 1800-2400 kcal pe zi. Slăbești sănătos și sustenabil cu alimente nutritive și un deficit calori...",
-    "h1": "Plan Alimentar pentru Pentru Sportivi — Slăbit pentru Sportivi",
-    "intro": "Acest plan de Slăbit pentru Sportivi este special conceput pentru pentru sportivi. Cu un interval caloric de 1800-2400 kcal pe zi, vei crea deficitul necesar pentru a pierde grăsime sustenabil. Proteinele ridicate și alimentele nutritive te vor menține sătul și plin de energie.",
+    "title": "Plan Alimentar pentru Sportivi — Slăbit pentru Sportivi | GymBro.ro",
+    "metaDescription": "Plan alimentar slăbit pentru sportivi pentru sportivi. 1800-2400 kcal pe zi. Slăbești sănătos și sustenabil cu alimente nutritive și un deficit calori...",
+    "h1": "Plan Alimentar pentru Sportivi — Slăbit pentru Sportivi",
+    "intro": "Acest plan de Slăbit pentru Sportivi este special conceput pentru sportivi. Cu un interval caloric de 1800-2400 kcal pe zi, vei crea deficitul necesar pentru a pierde grăsime sustenabil. Proteinele ridicate și alimentele nutritive te vor menține sătul și plin de energie.",
     "calories": {
       "min": 1800,
       "max": 2400
@@ -1970,10 +1970,10 @@ export const dietPages: DietPage[] = [
     "objectiveName": "Slăbit Post-Natal",
     "profile": "mame",
     "profileName": "Pentru Mame",
-    "title": "Plan Alimentar pentru Pentru Mame — Slăbit Post-Natal | GymBro.ro",
-    "metaDescription": "Plan alimentar slăbit post-natal pentru pentru mame. 1600-2000 kcal pe zi. Slăbești sănătos și sustenabil cu alimente nutritive și un deficit caloric optim.",
-    "h1": "Plan Alimentar pentru Pentru Mame — Slăbit Post-Natal",
-    "intro": "Acest plan de Slăbit Post-Natal este special conceput pentru pentru mame. Cu un interval caloric de 1600-2000 kcal pe zi, vei crea deficitul necesar pentru a pierde grăsime sustenabil. Proteinele ridicate și alimentele nutritive te vor menține sătul și plin de energie.",
+    "title": "Plan Alimentar pentru Mame — Slăbit Post-Natal | GymBro.ro",
+    "metaDescription": "Plan alimentar slăbit post-natal pentru mame. 1600-2000 kcal pe zi. Slăbești sănătos și sustenabil cu alimente nutritive și un deficit caloric optim.",
+    "h1": "Plan Alimentar pentru Mame — Slăbit Post-Natal",
+    "intro": "Acest plan de Slăbit Post-Natal este special conceput pentru mame. Cu un interval caloric de 1600-2000 kcal pe zi, vei crea deficitul necesar pentru a pierde grăsime sustenabil. Proteinele ridicate și alimentele nutritive te vor menține sătul și plin de energie.",
     "calories": {
       "min": 1600,
       "max": 2000
@@ -2067,10 +2067,10 @@ export const dietPages: DietPage[] = [
     "objectiveName": "Slăbit pentru Studenți",
     "profile": "studenti",
     "profileName": "Pentru Studenți",
-    "title": "Plan Alimentar pentru Pentru Studenți — Slăbit pentru Studenți | GymBro.ro",
-    "metaDescription": "Plan alimentar slăbit pentru studenți pentru pentru studenți. 1500-1800 kcal pe zi. Slăbești sănătos și sustenabil cu alimente nutritive și un deficit calori...",
-    "h1": "Plan Alimentar pentru Pentru Studenți — Slăbit pentru Studenți",
-    "intro": "Acest plan de Slăbit pentru Studenți este special conceput pentru pentru studenți. Cu un interval caloric de 1500-1800 kcal pe zi, vei crea deficitul necesar pentru a pierde grăsime sustenabil. Proteinele ridicate și alimentele nutritive te vor menține sătul și plin de energie.",
+    "title": "Plan Alimentar pentru Studenți — Slăbit pentru Studenți | GymBro.ro",
+    "metaDescription": "Plan alimentar slăbit pentru studenți pentru studenți. 1500-1800 kcal pe zi. Slăbești sănătos și sustenabil cu alimente nutritive și un deficit calori...",
+    "h1": "Plan Alimentar pentru Studenți — Slăbit pentru Studenți",
+    "intro": "Acest plan de Slăbit pentru Studenți este special conceput pentru studenți. Cu un interval caloric de 1500-1800 kcal pe zi, vei crea deficitul necesar pentru a pierde grăsime sustenabil. Proteinele ridicate și alimentele nutritive te vor menține sătul și plin de energie.",
     "calories": {
       "min": 1500,
       "max": 1800
@@ -2164,10 +2164,10 @@ export const dietPages: DietPage[] = [
     "objectiveName": "Slăbit la Birou",
     "profile": "birou",
     "profileName": "Pentru Birou",
-    "title": "Plan Alimentar pentru Pentru Birou — Slăbit la Birou | GymBro.ro",
-    "metaDescription": "Plan alimentar slăbit la birou pentru pentru birou. 1500-1800 kcal pe zi. Slăbești sănătos și sustenabil cu alimente nutritive și un deficit caloric optim.",
-    "h1": "Plan Alimentar pentru Pentru Birou — Slăbit la Birou",
-    "intro": "Acest plan de Slăbit la Birou este special conceput pentru pentru birou. Cu un interval caloric de 1500-1800 kcal pe zi, vei crea deficitul necesar pentru a pierde grăsime sustenabil. Proteinele ridicate și alimentele nutritive te vor menține sătul și plin de energie.",
+    "title": "Plan Alimentar pentru Birou — Slăbit la Birou | GymBro.ro",
+    "metaDescription": "Plan alimentar slăbit la birou pentru birou. 1500-1800 kcal pe zi. Slăbești sănătos și sustenabil cu alimente nutritive și un deficit caloric optim.",
+    "h1": "Plan Alimentar pentru Birou — Slăbit la Birou",
+    "intro": "Acest plan de Slăbit la Birou este special conceput pentru birou. Cu un interval caloric de 1500-1800 kcal pe zi, vei crea deficitul necesar pentru a pierde grăsime sustenabil. Proteinele ridicate și alimentele nutritive te vor menține sătul și plin de energie.",
     "calories": {
       "min": 1500,
       "max": 1800
@@ -2456,9 +2456,9 @@ export const dietPages: DietPage[] = [
     "profile": "incepatori",
     "profileName": "Pentru Începători",
     "title": "Plan Masă Musculară Pentru Începători | GymBro.ro",
-    "metaDescription": "Plan alimentar masă musculară pentru pentru începători. 2500-3000 kcal pe zi. Construiești masă musculară curată cu surplus caloric controlat și proteine de ...",
+    "metaDescription": "Plan alimentar masă musculară pentru începători. 2500-3000 kcal pe zi. Construiești masă musculară curată cu surplus caloric controlat și proteine de ...",
     "h1": "Plan Masă Musculară Pentru Începători",
-    "intro": "Planul de Masă Musculară pentru pentru începători furnizează 2500-3000 kcal pe zi — un surplus caloric optim pentru construcția musculară fără acumulare excesivă de grăsime. Proteina ridicată și carbohidrații complecși vor alimenta antrenamentele și recuperarea.",
+    "intro": "Planul de Masă Musculară pentru începători furnizează 2500-3000 kcal pe zi — un surplus caloric optim pentru construcția musculară fără acumulare excesivă de grăsime. Proteina ridicată și carbohidrații complecși vor alimenta antrenamentele și recuperarea.",
     "calories": {
       "min": 2500,
       "max": 3000
@@ -2747,9 +2747,9 @@ export const dietPages: DietPage[] = [
     "profile": "femei",
     "profileName": "Pentru Femei",
     "title": "Plan Masă Musculară Pentru Femei | GymBro.ro",
-    "metaDescription": "Plan alimentar masă musculară pentru femei pentru pentru femei. 2000-2500 kcal pe zi. Construiești masă musculară curată cu surplus caloric controlat și prot...",
+    "metaDescription": "Plan alimentar masă musculară pentru femei pentru femei. 2000-2500 kcal pe zi. Construiești masă musculară curată cu surplus caloric controlat și prot...",
     "h1": "Plan Masă Musculară Pentru Femei",
-    "intro": "Planul de Masă Musculară pentru Femei pentru pentru femei furnizează 2000-2500 kcal pe zi — un surplus caloric optim pentru construcția musculară fără acumulare excesivă de grăsime. Proteina ridicată și carbohidrații complecși vor alimenta antrenamentele și recuperarea.",
+    "intro": "Planul de Masă Musculară pentru Femei pentru femei furnizează 2000-2500 kcal pe zi — un surplus caloric optim pentru construcția musculară fără acumulare excesivă de grăsime. Proteina ridicată și carbohidrații complecși vor alimenta antrenamentele și recuperarea.",
     "calories": {
       "min": 2000,
       "max": 2500
@@ -2844,9 +2844,9 @@ export const dietPages: DietPage[] = [
     "profile": "barbati",
     "profileName": "Pentru Bărbați",
     "title": "Plan Masă Musculară Pentru Bărbați | GymBro.ro",
-    "metaDescription": "Plan alimentar masă musculară pentru bărbați pentru pentru bărbați. 3000-3500 kcal pe zi. Construiești masă musculară curată cu surplus caloric controlat și ...",
+    "metaDescription": "Plan alimentar masă musculară pentru bărbați pentru bărbați. 3000-3500 kcal pe zi. Construiești masă musculară curată cu surplus caloric controlat și ...",
     "h1": "Plan Masă Musculară Pentru Bărbați",
-    "intro": "Planul de Masă Musculară pentru Bărbați pentru pentru bărbați furnizează 3000-3500 kcal pe zi — un surplus caloric optim pentru construcția musculară fără acumulare excesivă de grăsime. Proteina ridicată și carbohidrații complecși vor alimenta antrenamentele și recuperarea.",
+    "intro": "Planul de Masă Musculară pentru Bărbați pentru bărbați furnizează 3000-3500 kcal pe zi — un surplus caloric optim pentru construcția musculară fără acumulare excesivă de grăsime. Proteina ridicată și carbohidrații complecși vor alimenta antrenamentele și recuperarea.",
     "calories": {
       "min": 3000,
       "max": 3500
@@ -3523,9 +3523,9 @@ export const dietPages: DietPage[] = [
     "profile": "sportivi",
     "profileName": "Pentru Sportivi",
     "title": "Plan Masă Musculară Pentru Sportivi | GymBro.ro",
-    "metaDescription": "Plan alimentar masă musculară pentru sportivi pentru pentru sportivi. 3000-4000 kcal pe zi. Construiești masă musculară curată cu surplus caloric controlat ș...",
+    "metaDescription": "Plan alimentar masă musculară pentru sportivi pentru sportivi. 3000-4000 kcal pe zi. Construiești masă musculară curată cu surplus caloric controlat ș...",
     "h1": "Plan Masă Musculară Pentru Sportivi",
-    "intro": "Planul de Masă Musculară pentru Sportivi pentru pentru sportivi furnizează 3000-4000 kcal pe zi — un surplus caloric optim pentru construcția musculară fără acumulare excesivă de grăsime. Proteina ridicată și carbohidrații complecși vor alimenta antrenamentele și recuperarea.",
+    "intro": "Planul de Masă Musculară pentru Sportivi pentru sportivi furnizează 3000-4000 kcal pe zi — un surplus caloric optim pentru construcția musculară fără acumulare excesivă de grăsime. Proteina ridicată și carbohidrații complecși vor alimenta antrenamentele și recuperarea.",
     "calories": {
       "min": 3000,
       "max": 4000
@@ -4396,9 +4396,9 @@ export const dietPages: DietPage[] = [
     "profile": "incepatori",
     "profileName": "Pentru Începători",
     "title": "Plan Definire Pentru Începători | GymBro.ro",
-    "metaDescription": "Plan alimentar definire musculară pentru pentru începători. 1600-2000 kcal pe zi. Definești musculatura cu deficit moderat și proteine ridicate pentru sculpt...",
+    "metaDescription": "Plan alimentar definire musculară pentru începători. 1600-2000 kcal pe zi. Definești musculatura cu deficit moderat și proteine ridicate pentru sculpt...",
     "h1": "Plan Definire Pentru Începători",
-    "intro": "Definirea musculară combină deficitul caloric cu aportul ridicat de proteina pentru a sculpta corpul dorit. La 1600-2000 kcal pe zi, acest plan pentru pentru începători maximizează pierderea de grăsime în timp ce preservă mușchii construiți.",
+    "intro": "Definirea musculară combină deficitul caloric cu aportul ridicat de proteina pentru a sculpta corpul dorit. La 1600-2000 kcal pe zi, acest plan pentru începători maximizează pierderea de grăsime în timp ce preservă mușchii construiți.",
     "calories": {
       "min": 1600,
       "max": 2000
@@ -4687,9 +4687,9 @@ export const dietPages: DietPage[] = [
     "profile": "femei",
     "profileName": "Pentru Femei",
     "title": "Plan Definire Pentru Femei | GymBro.ro",
-    "metaDescription": "Plan alimentar definire pentru femei pentru pentru femei. 1400-1700 kcal pe zi. Definești musculatura cu deficit moderat și proteine ridicate pentru sculptur...",
+    "metaDescription": "Plan alimentar definire pentru femei pentru femei. 1400-1700 kcal pe zi. Definești musculatura cu deficit moderat și proteine ridicate pentru sculptur...",
     "h1": "Plan Definire Pentru Femei",
-    "intro": "Definirea musculară combină deficitul caloric cu aportul ridicat de proteina pentru a sculpta corpul dorit. La 1400-1700 kcal pe zi, acest plan pentru pentru femei maximizează pierderea de grăsime în timp ce preservă mușchii construiți.",
+    "intro": "Definirea musculară combină deficitul caloric cu aportul ridicat de proteina pentru a sculpta corpul dorit. La 1400-1700 kcal pe zi, acest plan pentru femei maximizează pierderea de grăsime în timp ce preservă mușchii construiți.",
     "calories": {
       "min": 1400,
       "max": 1700
@@ -4784,9 +4784,9 @@ export const dietPages: DietPage[] = [
     "profile": "barbati",
     "profileName": "Pentru Bărbați",
     "title": "Plan Definire Pentru Bărbați | GymBro.ro",
-    "metaDescription": "Plan alimentar definire pentru bărbați pentru pentru bărbați. 1800-2200 kcal pe zi. Definești musculatura cu deficit moderat și proteine ridicate pentru scul...",
+    "metaDescription": "Plan alimentar definire pentru bărbați pentru bărbați. 1800-2200 kcal pe zi. Definești musculatura cu deficit moderat și proteine ridicate pentru scul...",
     "h1": "Plan Definire Pentru Bărbați",
-    "intro": "Definirea musculară combină deficitul caloric cu aportul ridicat de proteina pentru a sculpta corpul dorit. La 1800-2200 kcal pe zi, acest plan pentru pentru bărbați maximizează pierderea de grăsime în timp ce preservă mușchii construiți.",
+    "intro": "Definirea musculară combină deficitul caloric cu aportul ridicat de proteina pentru a sculpta corpul dorit. La 1800-2200 kcal pe zi, acest plan pentru bărbați maximizează pierderea de grăsime în timp ce preservă mușchii construiți.",
     "calories": {
       "min": 1800,
       "max": 2200
@@ -5269,9 +5269,9 @@ export const dietPages: DietPage[] = [
     "profile": "sportivi",
     "profileName": "Pentru Sportivi",
     "title": "Plan Definire Pentru Sportivi | GymBro.ro",
-    "metaDescription": "Plan alimentar definire pentru sportivi pentru pentru sportivi. 2000-2500 kcal pe zi. Definești musculatura cu deficit moderat și proteine ridicate pentru sc...",
+    "metaDescription": "Plan alimentar definire pentru sportivi pentru sportivi. 2000-2500 kcal pe zi. Definești musculatura cu deficit moderat și proteine ridicate pentru sc...",
     "h1": "Plan Definire Pentru Sportivi",
-    "intro": "Definirea musculară combină deficitul caloric cu aportul ridicat de proteina pentru a sculpta corpul dorit. La 2000-2500 kcal pe zi, acest plan pentru pentru sportivi maximizează pierderea de grăsime în timp ce preservă mușchii construiți.",
+    "intro": "Definirea musculară combină deficitul caloric cu aportul ridicat de proteina pentru a sculpta corpul dorit. La 2000-2500 kcal pe zi, acest plan pentru sportivi maximizează pierderea de grăsime în timp ce preservă mușchii construiți.",
     "calories": {
       "min": 2000,
       "max": 2500
@@ -5851,9 +5851,9 @@ export const dietPages: DietPage[] = [
     "profile": "femei",
     "profileName": "Pentru Femei",
     "title": "Plan Menținere Pentru Femei | GymBro.ro",
-    "metaDescription": "Plan alimentar menținere greutate pentru pentru femei. 1700-2000 kcal pe zi. Menții greutatea ideală cu obiceiuri alimentare echilibrate și sustenabile pe te...",
+    "metaDescription": "Plan alimentar menținere greutate pentru femei. 1700-2000 kcal pe zi. Menții greutatea ideală cu obiceiuri alimentare echilibrate și sustenabile pe te...",
     "h1": "Plan Menținere Pentru Femei",
-    "intro": "Menținerea greutății ideale este adesea mai dificilă decât pierderea ei. Acest plan de 1700-2000 kcal pe zi pentru pentru femei te ghidează spre un echilibru nutrițional sustenabil pe termen lung.",
+    "intro": "Menținerea greutății ideale este adesea mai dificilă decât pierderea ei. Acest plan de 1700-2000 kcal pe zi pentru femei te ghidează spre un echilibru nutrițional sustenabil pe termen lung.",
     "calories": {
       "min": 1700,
       "max": 2000
@@ -5948,9 +5948,9 @@ export const dietPages: DietPage[] = [
     "profile": "barbati",
     "profileName": "Pentru Bărbați",
     "title": "Plan Menținere Pentru Bărbați | GymBro.ro",
-    "metaDescription": "Plan alimentar menținere greutate pentru pentru bărbați. 2200-2600 kcal pe zi. Menții greutatea ideală cu obiceiuri alimentare echilibrate și sustenabile pe ...",
+    "metaDescription": "Plan alimentar menținere greutate pentru bărbați. 2200-2600 kcal pe zi. Menții greutatea ideală cu obiceiuri alimentare echilibrate și sustenabile pe ...",
     "h1": "Plan Menținere Pentru Bărbați",
-    "intro": "Menținerea greutății ideale este adesea mai dificilă decât pierderea ei. Acest plan de 2200-2600 kcal pe zi pentru pentru bărbați te ghidează spre un echilibru nutrițional sustenabil pe termen lung.",
+    "intro": "Menținerea greutății ideale este adesea mai dificilă decât pierderea ei. Acest plan de 2200-2600 kcal pe zi pentru bărbați te ghidează spre un echilibru nutrițional sustenabil pe termen lung.",
     "calories": {
       "min": 2200,
       "max": 2600
@@ -6627,9 +6627,9 @@ export const dietPages: DietPage[] = [
     "profile": "sportivi",
     "profileName": "Pentru Sportivi",
     "title": "Plan Menținere Pentru Sportivi | GymBro.ro",
-    "metaDescription": "Plan alimentar menținere pentru sportivi pentru pentru sportivi. 2500-3000 kcal pe zi. Menții greutatea ideală cu obiceiuri alimentare echilibrate și sustena...",
+    "metaDescription": "Plan alimentar menținere pentru sportivi pentru sportivi. 2500-3000 kcal pe zi. Menții greutatea ideală cu obiceiuri alimentare echilibrate și sustena...",
     "h1": "Plan Menținere Pentru Sportivi",
-    "intro": "Menținerea greutății ideale este adesea mai dificilă decât pierderea ei. Acest plan de 2500-3000 kcal pe zi pentru pentru sportivi te ghidează spre un echilibru nutrițional sustenabil pe termen lung.",
+    "intro": "Menținerea greutății ideale este adesea mai dificilă decât pierderea ei. Acest plan de 2500-3000 kcal pe zi pentru sportivi te ghidează spre un echilibru nutrițional sustenabil pe termen lung.",
     "calories": {
       "min": 2500,
       "max": 3000
@@ -6821,9 +6821,9 @@ export const dietPages: DietPage[] = [
     "profile": "incepatori",
     "profileName": "Pentru Începători",
     "title": "Plan Nutriție Forță Pentru Începători | GymBro.ro",
-    "metaDescription": "Plan alimentar dietă pentru forță pentru pentru începători. 2500-3000 kcal pe zi. Crești forța și performanța cu nutriție optimizată pentru antrenamente inte...",
+    "metaDescription": "Plan alimentar dietă pentru forță pentru începători. 2500-3000 kcal pe zi. Crești forța și performanța cu nutriție optimizată pentru antrenamente inte...",
     "h1": "Plan Nutriție Forță Pentru Începători",
-    "intro": "Forța maximă necesită combustibil adecvat. La 2500-3000 kcal pe zi, acest plan pentru pentru începători furnizează energia și nutrienții necesari pentru a sparge recorduri la antrenamente și a recupera optim.",
+    "intro": "Forța maximă necesită combustibil adecvat. La 2500-3000 kcal pe zi, acest plan pentru începători furnizează energia și nutrienții necesari pentru a sparge recorduri la antrenamente și a recupera optim.",
     "calories": {
       "min": 2500,
       "max": 3000
@@ -7109,9 +7109,9 @@ export const dietPages: DietPage[] = [
     "profile": "femei",
     "profileName": "Pentru Femei",
     "title": "Plan Nutriție Forță Pentru Femei | GymBro.ro",
-    "metaDescription": "Plan alimentar forță pentru femei pentru pentru femei. 2000-2500 kcal pe zi. Crești forța și performanța cu nutriție optimizată pentru antrenamente intense.",
+    "metaDescription": "Plan alimentar forță pentru femei pentru femei. 2000-2500 kcal pe zi. Crești forța și performanța cu nutriție optimizată pentru antrenamente intense.",
     "h1": "Plan Nutriție Forță Pentru Femei",
-    "intro": "Forța maximă necesită combustibil adecvat. La 2000-2500 kcal pe zi, acest plan pentru pentru femei furnizează energia și nutrienții necesari pentru a sparge recorduri la antrenamente și a recupera optim.",
+    "intro": "Forța maximă necesită combustibil adecvat. La 2000-2500 kcal pe zi, acest plan pentru femei furnizează energia și nutrienții necesari pentru a sparge recorduri la antrenamente și a recupera optim.",
     "calories": {
       "min": 2000,
       "max": 2500
@@ -7205,9 +7205,9 @@ export const dietPages: DietPage[] = [
     "profile": "barbati",
     "profileName": "Pentru Bărbați",
     "title": "Plan Nutriție Forță Pentru Bărbați | GymBro.ro",
-    "metaDescription": "Plan alimentar forță pentru bărbați pentru pentru bărbați. 3000-4000 kcal pe zi. Crești forța și performanța cu nutriție optimizată pentru antrenamente intense.",
+    "metaDescription": "Plan alimentar forță pentru bărbați pentru bărbați. 3000-4000 kcal pe zi. Crești forța și performanța cu nutriție optimizată pentru antrenamente intense.",
     "h1": "Plan Nutriție Forță Pentru Bărbați",
-    "intro": "Forța maximă necesită combustibil adecvat. La 3000-4000 kcal pe zi, acest plan pentru pentru bărbați furnizează energia și nutrienții necesari pentru a sparge recorduri la antrenamente și a recupera optim.",
+    "intro": "Forța maximă necesită combustibil adecvat. La 3000-4000 kcal pe zi, acest plan pentru bărbați furnizează energia și nutrienții necesari pentru a sparge recorduri la antrenamente și a recupera optim.",
     "calories": {
       "min": 3000,
       "max": 4000
@@ -7781,9 +7781,9 @@ export const dietPages: DietPage[] = [
     "profile": "incepatori",
     "profileName": "Pentru Începători",
     "title": "Plan Energie și Vitalitate Pentru Începători | GymBro.ro",
-    "metaDescription": "Plan alimentar energie și vitalitate pentru pentru începători. 1800-2200 kcal pe zi. Boost de energie naturală cu alimente nutritive, fără zahăr rafinat și s...",
+    "metaDescription": "Plan alimentar energie și vitalitate pentru începători. 1800-2200 kcal pe zi. Boost de energie naturală cu alimente nutritive, fără zahăr rafinat și s...",
     "h1": "Plan Energie și Vitalitate Pentru Începători",
-    "intro": "Energia și vitalitatea provin din nutriție de calitate. Acest plan de 1800-2200 kcal pe zi pentru pentru începători furnizează carbohidrați complecși, vitamine și minerale pentru a te menține alert și plin de vitalitate.",
+    "intro": "Energia și vitalitatea provin din nutriție de calitate. Acest plan de 1800-2200 kcal pe zi pentru începători furnizează carbohidrați complecși, vitamine și minerale pentru a te menține alert și plin de vitalitate.",
     "calories": {
       "min": 1800,
       "max": 2200
@@ -7878,9 +7878,9 @@ export const dietPages: DietPage[] = [
     "profile": "femei",
     "profileName": "Pentru Femei",
     "title": "Plan Energie și Vitalitate Pentru Femei | GymBro.ro",
-    "metaDescription": "Plan alimentar energie pentru femei pentru pentru femei. 1700-2000 kcal pe zi. Boost de energie naturală cu alimente nutritive, fără zahăr rafinat și stimula...",
+    "metaDescription": "Plan alimentar energie pentru femei pentru femei. 1700-2000 kcal pe zi. Boost de energie naturală cu alimente nutritive, fără zahăr rafinat și stimula...",
     "h1": "Plan Energie și Vitalitate Pentru Femei",
-    "intro": "Energia și vitalitatea provin din nutriție de calitate. Acest plan de 1700-2000 kcal pe zi pentru pentru femei furnizează carbohidrați complecși, vitamine și minerale pentru a te menține alert și plin de vitalitate.",
+    "intro": "Energia și vitalitatea provin din nutriție de calitate. Acest plan de 1700-2000 kcal pe zi pentru femei furnizează carbohidrați complecși, vitamine și minerale pentru a te menține alert și plin de vitalitate.",
     "calories": {
       "min": 1700,
       "max": 2000
@@ -7975,9 +7975,9 @@ export const dietPages: DietPage[] = [
     "profile": "barbati",
     "profileName": "Pentru Bărbați",
     "title": "Plan Energie și Vitalitate Pentru Bărbați | GymBro.ro",
-    "metaDescription": "Plan alimentar energie pentru bărbați pentru pentru bărbați. 2200-2600 kcal pe zi. Boost de energie naturală cu alimente nutritive, fără zahăr rafinat și sti...",
+    "metaDescription": "Plan alimentar energie pentru bărbați pentru bărbați. 2200-2600 kcal pe zi. Boost de energie naturală cu alimente nutritive, fără zahăr rafinat și sti...",
     "h1": "Plan Energie și Vitalitate Pentru Bărbați",
-    "intro": "Energia și vitalitatea provin din nutriție de calitate. Acest plan de 2200-2600 kcal pe zi pentru pentru bărbați furnizează carbohidrați complecși, vitamine și minerale pentru a te menține alert și plin de vitalitate.",
+    "intro": "Energia și vitalitatea provin din nutriție de calitate. Acest plan de 2200-2600 kcal pe zi pentru bărbați furnizează carbohidrați complecși, vitamine și minerale pentru a te menține alert și plin de vitalitate.",
     "calories": {
       "min": 2200,
       "max": 2600
@@ -8363,9 +8363,9 @@ export const dietPages: DietPage[] = [
     "profile": "studenti",
     "profileName": "Pentru Studenți",
     "title": "Plan Energie și Vitalitate Pentru Studenți | GymBro.ro",
-    "metaDescription": "Plan alimentar energie pentru studenți pentru pentru studenți. 1900-2300 kcal pe zi. Boost de energie naturală cu alimente nutritive, fără zahăr rafinat și s...",
+    "metaDescription": "Plan alimentar energie pentru studenți pentru studenți. 1900-2300 kcal pe zi. Boost de energie naturală cu alimente nutritive, fără zahăr rafinat și s...",
     "h1": "Plan Energie și Vitalitate Pentru Studenți",
-    "intro": "Energia și vitalitatea provin din nutriție de calitate. Acest plan de 1900-2300 kcal pe zi pentru pentru studenți furnizează carbohidrați complecși, vitamine și minerale pentru a te menține alert și plin de vitalitate.",
+    "intro": "Energia și vitalitatea provin din nutriție de calitate. Acest plan de 1900-2300 kcal pe zi pentru studenți furnizează carbohidrați complecși, vitamine și minerale pentru a te menține alert și plin de vitalitate.",
     "calories": {
       "min": 1900,
       "max": 2300
@@ -8751,9 +8751,9 @@ export const dietPages: DietPage[] = [
     "profile": "incepatori",
     "profileName": "Pentru Începători",
     "title": "Plan Ketogenic Pentru Începători | GymBro.ro",
-    "metaDescription": "Plan alimentar dietă ketogenică pentru pentru începători. 1500-2000 kcal pe zi. Intri în cetoză și arzi grăsime ca combustibil principal cu macro-uri ketogen...",
+    "metaDescription": "Plan alimentar dietă ketogenică pentru începători. 1500-2000 kcal pe zi. Intri în cetoză și arzi grăsime ca combustibil principal cu macro-uri ketogen...",
     "h1": "Plan Ketogenic Pentru Începători",
-    "intro": "Dieta ketogenică pentru pentru începători pune corpul în cetoză — arderea grăsimii ca principal combustibil. La 1500-2000 kcal pe zi cu sub 50g carbohidrați, experimentezi claritate mentală și energie stabilă fără fluctuații glicemice.",
+    "intro": "Dieta ketogenică pentru începători pune corpul în cetoză — arderea grăsimii ca principal combustibil. La 1500-2000 kcal pe zi cu sub 50g carbohidrați, experimentezi claritate mentală și energie stabilă fără fluctuații glicemice.",
     "calories": {
       "min": 1500,
       "max": 2000
@@ -9042,9 +9042,9 @@ export const dietPages: DietPage[] = [
     "profile": "femei",
     "profileName": "Pentru Femei",
     "title": "Plan Ketogenic Pentru Femei | GymBro.ro",
-    "metaDescription": "Plan alimentar keto pentru femei pentru pentru femei. 1400-1800 kcal pe zi. Intri în cetoză și arzi grăsime ca combustibil principal cu macro-uri ketogenice ...",
+    "metaDescription": "Plan alimentar keto pentru femei pentru femei. 1400-1800 kcal pe zi. Intri în cetoză și arzi grăsime ca combustibil principal cu macro-uri ketogenice ...",
     "h1": "Plan Ketogenic Pentru Femei",
-    "intro": "Dieta ketogenică pentru pentru femei pune corpul în cetoză — arderea grăsimii ca principal combustibil. La 1400-1800 kcal pe zi cu sub 50g carbohidrați, experimentezi claritate mentală și energie stabilă fără fluctuații glicemice.",
+    "intro": "Dieta ketogenică pentru femei pune corpul în cetoză — arderea grăsimii ca principal combustibil. La 1400-1800 kcal pe zi cu sub 50g carbohidrați, experimentezi claritate mentală și energie stabilă fără fluctuații glicemice.",
     "calories": {
       "min": 1400,
       "max": 1800
@@ -9139,9 +9139,9 @@ export const dietPages: DietPage[] = [
     "profile": "barbati",
     "profileName": "Pentru Bărbați",
     "title": "Plan Ketogenic Pentru Bărbați | GymBro.ro",
-    "metaDescription": "Plan alimentar keto pentru bărbați pentru pentru bărbați. 1800-2400 kcal pe zi. Intri în cetoză și arzi grăsime ca combustibil principal cu macro-uri ketogen...",
+    "metaDescription": "Plan alimentar keto pentru bărbați pentru bărbați. 1800-2400 kcal pe zi. Intri în cetoză și arzi grăsime ca combustibil principal cu macro-uri ketogen...",
     "h1": "Plan Ketogenic Pentru Bărbați",
-    "intro": "Dieta ketogenică pentru pentru bărbați pune corpul în cetoză — arderea grăsimii ca principal combustibil. La 1800-2400 kcal pe zi cu sub 50g carbohidrați, experimentezi claritate mentală și energie stabilă fără fluctuații glicemice.",
+    "intro": "Dieta ketogenică pentru bărbați pune corpul în cetoză — arderea grăsimii ca principal combustibil. La 1800-2400 kcal pe zi cu sub 50g carbohidrați, experimentezi claritate mentală și energie stabilă fără fluctuații glicemice.",
     "calories": {
       "min": 1800,
       "max": 2400
@@ -9235,9 +9235,9 @@ export const dietPages: DietPage[] = [
     "objectiveName": "Vegetarian — Slăbit",
     "profile": "slabire",
     "profileName": "Slăbit Vegetarian",
-    "title": "Plan Vegetarian Vegetarian — Slăbit | GymBro.ro",
+    "title": "Plan Vegetarian — Slăbit | GymBro.ro",
     "metaDescription": "Plan alimentar vegetarian — slăbit pentru slăbit vegetarian. 1400-1700 kcal pe zi. Nutriție vegetariană completă cu ouă și lactate pentru performanță și sănă...",
-    "h1": "Plan Vegetarian Vegetarian — Slăbit",
+    "h1": "Plan Vegetarian — Slăbit",
     "intro": "Dieta vegetariană vegetarian — slăbit dovedește că nu ai nevoie de carne pentru rezultate excelente. La 1400-1700 kcal pe zi, ouăle și lactatele de calitate asigură proteina necesară obiectivelor tale.",
     "calories": {
       "min": 1400,
@@ -9332,9 +9332,9 @@ export const dietPages: DietPage[] = [
     "objectiveName": "Vegetarian — Masă Musculară",
     "profile": "masa",
     "profileName": "Masă Musculară",
-    "title": "Plan Vegetarian Vegetarian — Masă Musculară | GymBro.ro",
+    "title": "Plan Vegetarian — Masă Musculară | GymBro.ro",
     "metaDescription": "Plan alimentar vegetarian — masă musculară pentru masă musculară. 2500-3000 kcal pe zi. Nutriție vegetariană completă cu ouă și lactate pentru performanță și...",
-    "h1": "Plan Vegetarian Vegetarian — Masă Musculară",
+    "h1": "Plan Vegetarian — Masă Musculară",
     "intro": "Dieta vegetariană vegetarian — masă musculară dovedește că nu ai nevoie de carne pentru rezultate excelente. La 2500-3000 kcal pe zi, ouăle și lactatele de calitate asigură proteina necesară obiectivelor tale.",
     "calories": {
       "min": 2500,
@@ -9429,9 +9429,9 @@ export const dietPages: DietPage[] = [
     "objectiveName": "Vegetarian — Menținere",
     "profile": "mantinere",
     "profileName": "Menținere",
-    "title": "Plan Vegetarian Vegetarian — Menținere | GymBro.ro",
+    "title": "Plan Vegetarian — Menținere | GymBro.ro",
     "metaDescription": "Plan alimentar vegetarian — menținere pentru menținere. 1800-2200 kcal pe zi. Nutriție vegetariană completă cu ouă și lactate pentru performanță și sănătate ...",
-    "h1": "Plan Vegetarian Vegetarian — Menținere",
+    "h1": "Plan Vegetarian — Menținere",
     "intro": "Dieta vegetariană vegetarian — menținere dovedește că nu ai nevoie de carne pentru rezultate excelente. La 1800-2200 kcal pe zi, ouăle și lactatele de calitate asigură proteina necesară obiectivelor tale.",
     "calories": {
       "min": 1800,
@@ -9526,9 +9526,9 @@ export const dietPages: DietPage[] = [
     "objectiveName": "Vegan — Slăbit",
     "profile": "slabire",
     "profileName": "Slăbit Vegan",
-    "title": "Plan Vegan Vegan — Slăbit | GymBro.ro",
+    "title": "Plan Vegan — Slăbit | GymBro.ro",
     "metaDescription": "Plan alimentar vegan — slăbit pentru slăbit vegan. 1400-1700 kcal pe zi. Nutriție vegană completă din plante cu proteine adecvate și toate vitaminele esențiale.",
-    "h1": "Plan Vegan Vegan — Slăbit",
+    "h1": "Plan Vegan — Slăbit",
     "intro": "Dieta vegană vegan — slăbit arată că plantele pot hrăni performanța și sănătatea optimă. La 1400-1700 kcal pe zi, sursele proteice vegetale și varietatea culorilor din farfurie asigură toți nutrienții necesari.",
     "calories": {
       "min": 1400,
@@ -9623,9 +9623,9 @@ export const dietPages: DietPage[] = [
     "objectiveName": "Vegan — Masă Musculară",
     "profile": "masa",
     "profileName": "Masă Musculară Vegană",
-    "title": "Plan Vegan Vegan — Masă Musculară | GymBro.ro",
+    "title": "Plan Vegan — Masă Musculară | GymBro.ro",
     "metaDescription": "Plan alimentar vegan — masă musculară pentru masă musculară vegană. 2500-3000 kcal pe zi. Nutriție vegană completă din plante cu proteine adecvate și toate v...",
-    "h1": "Plan Vegan Vegan — Masă Musculară",
+    "h1": "Plan Vegan — Masă Musculară",
     "intro": "Dieta vegană vegan — masă musculară arată că plantele pot hrăni performanța și sănătatea optimă. La 2500-3000 kcal pe zi, sursele proteice vegetale și varietatea culorilor din farfurie asigură toți nutrienții necesari.",
     "calories": {
       "min": 2500,

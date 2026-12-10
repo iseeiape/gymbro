@@ -6,6 +6,10 @@ import { mdxComponents } from '@/components/mdx-components'
 import { Dumbbell, Utensils, Flame, Calendar, Clock, ArrowRight } from 'lucide-react'
 import EmailCapture from '@/app/components/EmailCapture'
 
+function absoluteUrl(url: string) {
+  return url.startsWith('http') ? url : `https://gymbro.ro${url.startsWith('/') ? '' : '/'}${url}`
+}
+
 export function generateStaticParams() {
   const slugs = getAllSlugs()
   return slugs.map((slug) => ({ slug }))
@@ -35,28 +39,29 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       publishedTime: post.publishedAt,
       modifiedTime: post.updatedAt,
       authors: [post.author],
-      images: [{ url: post.coverImage, width: 1200, height: 630, alt: post.title }],
+      images: [{ url: absoluteUrl(post.coverImage), width: 1200, height: 630, alt: post.title }],
       tags: post.tags,
     },
     twitter: {
       card: 'summary_large_image',
       title: post.title,
       description: post.metaDescription,
-      images: [post.coverImage],
+      images: [absoluteUrl(post.coverImage)],
     },
   }
 }
 
 export default async function ArticlePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
-  console.log('Rendering article page for slug:', slug)
   const post = getPostBySlug(slug)
-  console.log('Post found:', post ? 'YES' : 'NO')
 
   if (!post) {
-    console.log('Post not found, returning 404')
     notFound()
   }
+
+  // Titlul e deja H1-ul paginii; scoatem H1-ul duplicat de la începutul MDX-ului
+  const body = post.content.replace(/^\s*#\s+[^\n]*\n/, '')
+  const coverImage = absoluteUrl(post.coverImage)
 
   const relatedPosts = getAllSlugs()
     .filter((slug) => slug !== post.slug)
@@ -101,7 +106,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
             '@type': 'BlogPosting',
             headline: post.title,
             description: post.metaDescription,
-            image: `https://gymbro.ro${post.coverImage}`,
+            image: coverImage,
             keywords: post.tags.join(', '),
             wordCount: post.readingTime * 200,
             articleSection: post.category,
@@ -154,35 +159,6 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
         }}
       />
 
-      {/* JSON-LD Schema - HowTo (conditional) */}
-      {(post.category === 'antrenament' || post.category === 'nutritie') &&
-        (post.title.toLowerCase().includes('cum') ||
-          post.title.toLowerCase().includes('ghid') ||
-          post.title.toLowerCase().includes('pas')) && (
-          <script
-            type="application/ld+json"
-            dangerouslySetInnerHTML={{
-              __html: JSON.stringify({
-                '@context': 'https://schema.org',
-                '@type': 'HowTo',
-                name: post.title,
-                description: post.metaDescription,
-                inLanguage: 'ro-RO',
-                totalTime: `PT${post.readingTime}M`,
-                step: [
-                  {
-                    '@type': 'HowToStep',
-                    position: 1,
-                    name: 'Citește ghidul complet',
-                    text: post.excerpt,
-                    url: `https://gymbro.ro/blog/${post.slug}`,
-                  },
-                ],
-              }),
-            }}
-          />
-        )}
-
       {/* Header */}
       <header className="border-b border-white/10 sticky top-0 bg-slate-950/80 backdrop-blur-md z-50">
         <div className="max-w-4xl mx-auto px-4 py-4">
@@ -234,7 +210,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
 
           {/* MDX Content */}
           <div className="prose prose-invert max-w-none">
-            <MDXRemote source={post.content} components={mdxComponents} />
+            <MDXRemote source={body} components={mdxComponents} />
           </div>
 
           {/* CTA Banner */}

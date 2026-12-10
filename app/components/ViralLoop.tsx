@@ -120,7 +120,7 @@ export function ViralLoop({ toolName, unlockText, unlockFeatures, onShareComplet
             <div className="flex items-center justify-center gap-6 text-sm text-slate-500">
               <div className="flex items-center gap-1">
                 <Trophy className="h-4 w-4 text-yellow-400" />
-                <span>2,500+ utilizatori</span>
+                <span>100% gratuit</span>
               </div>
               <div className="flex items-center gap-1">
                 <Zap className="h-4 w-4 text-yellow-400" />

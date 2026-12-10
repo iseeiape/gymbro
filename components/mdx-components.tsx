@@ -8,8 +8,9 @@ interface MDXComponentsProps {
 }
 
 export const mdxComponents = {
+  // pagina are deja un H1 (titlul articolului); orice H1 din MDX devine H2
   h1: ({ children }: MDXComponentsProps) => (
-    <h1 className="text-3xl md:text-4xl font-bold text-white mt-12 mb-6 leading-tight">{children}</h1>
+    <h2 className="text-3xl md:text-4xl font-bold text-white mt-12 mb-6 leading-tight">{children}</h2>
   ),
   h2: ({ children }: MDXComponentsProps) => (
     <h2 className="text-2xl font-bold text-white mt-10 mb-4 text-blue-400">{children}</h2>
@@ -24,16 +25,18 @@ export const mdxComponents = {
     <p className="text-slate-300 leading-relaxed mb-4">{children}</p>
   ),
   img: ({ src, alt }: { src?: string; alt?: string }) => (
-    <div className="my-6 rounded-xl overflow-hidden">
+    // <span> (nu <div>/<p>): imaginile din markdown sunt randate în interiorul unui <p>,
+    // iar <div> în <p> e HTML invalid și provoacă eroarea de hidratare React #418
+    <span className="block my-6 rounded-xl overflow-hidden">
       <Image 
         src={src || ''} 
         alt={alt || ''} 
         width={800} 
         height={400} 
-        className="w-full h-auto object-cover"
+        className="block w-full h-auto object-cover"
       />
-      {alt && <p className="text-sm text-slate-500 text-center mt-2 italic">{alt}</p>}
-    </div>
+      {alt && <span className="block text-sm text-slate-500 text-center mt-2 italic">{alt}</span>}
+    </span>
   ),
   ul: ({ children }: MDXComponentsProps) => (
     <ul className="list-disc list-inside space-y-2 my-4 text-slate-300 ml-4">{children}</ul>

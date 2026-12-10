@@ -113,7 +113,7 @@ export default function PlanAlimentarPage() {
       <div className="min-h-screen bg-slate-950 text-white">
         {/* Print-only header */}
         <div className="print-header text-center py-4 border-b border-gray-300">
-          <h1 className="text-2xl font-bold">📋 Plan Alimentar 7 Zile — GymBro.ro</h1>
+          <div className="text-2xl font-bold">📋 Plan Alimentar 7 Zile — GymBro.ro</div>
           <p className="text-sm text-gray-600">gymbro.ro/resurse/plan-alimentar</p>
         </div>
 
