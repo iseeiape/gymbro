@@ -3,79 +3,73 @@ import Link from 'next/link'
 import { getAllPosts } from '@/lib/mdx'
 import { alimentPages } from '../alimente/data'
 import { exercisePages } from '../exercitii/data'
-import { FlaskConical, Flag, Gift, Target, Calculator, Dumbbell } from 'lucide-react'
+import { Pill, Salad, Target, Calculator, Dumbbell } from 'lucide-react'
 
 export const metadata: Metadata = {
-  title: 'Despre GymBro.ro | Echipa din spatele platformei',
-  description: 'GymBro.ro este platforma de fitness creată de pasionați pentru pasionați. Calculatoare gratuite, programe personalizate și ghiduri bazate pe știință pentru comunitatea din România.',
+  title: 'Despre Dan | Bodybuilding, dieting, nutriție și suplimente – GymBro.ro',
+  description: 'Sunt Dan, amator de bodybuilding, dieting, nutriție și suplimente, cu peste 10 ani de sală. GymBro.ro e proiectul meu: calculatoare gratuite, ghiduri și păreri sincere despre suplimente.',
   alternates: { canonical: 'https://gymbro.ro/despre' },
   openGraph: {
     images: ["/og-default.png"],
-    title: 'Despre GymBro.ro',
-    description: 'Calculatoare fitness gratuite, programe de antrenament și ghiduri de nutriție, în română.',
+    title: 'Despre Dan, autorul GymBro.ro',
+    description: 'Amator de bodybuilding, dieting, nutriție și suplimente. Calculatoare gratuite și ghiduri în română.',
     url: 'https://gymbro.ro/despre',
-    type: 'website',
+    type: 'profile',
   },
 }
 
-const orgSchema = {
+const profileSchema = {
   '@context': 'https://schema.org',
-  '@type': 'Organization',
-  name: 'GymBro.ro',
-  url: 'https://gymbro.ro',
-  logo: 'https://gymbro.ro/logo.png',
-  description: 'Platforma de fitness și nutriție pentru România — calculatoare gratuite, programe personalizate, ghiduri bazate pe știință',
-  foundingDate: '2026',
-  areaServed: 'RO',
+  '@type': 'ProfilePage',
+  url: 'https://gymbro.ro/despre',
   inLanguage: 'ro-RO',
-  knowsAbout: [
-    'fitness',
-    'nutriție',
-    'antrenament',
-    'calculul caloriilor',
-    'meal prep',
-    'masă musculară',
-    'slăbit sănătos',
-  ],
-  sameAs: [],
+  mainEntity: {
+    '@type': 'Person',
+    '@id': 'https://gymbro.ro/despre#dan',
+    name: 'Dan',
+    url: 'https://gymbro.ro/despre',
+    description: 'Amator de bodybuilding, dieting, nutriție și suplimente; autorul GymBro.ro.',
+    knowsAbout: ['bodybuilding', 'dieting', 'nutriție', 'suplimente alimentare', 'antrenament de forță'],
+    worksFor: { '@id': 'https://gymbro.ro/#organization' },
+  },
 }
 
 const features = [
   {
-    icon: FlaskConical,
-    title: 'Bazat pe știință',
+    icon: Dumbbell,
+    title: 'Bodybuilding',
     description:
-      'Toate calculele și recomandările noastre sunt bazate pe cercetări validate și formule recunoscute internațional (Mifflin-St Jeor, NSCA guidelines etc.)',
+      'Antrenament pentru masă musculară: split-uri, volum, progresie și cum îți alegi exercițiile pentru punctele slabe.',
     gradient: 'from-blue-500/20 to-cyan-500/20',
     border: 'border-blue-500/30',
     iconColor: 'text-blue-400',
     iconBg: 'bg-blue-500/10',
   },
   {
-    icon: Flag,
-    title: 'Făcut pentru România',
+    icon: Target,
+    title: 'Dieting',
     description:
-      'Prețuri în lei, produse din Lidl și Kaufland, contextul specific pieței românești',
+      'Deficit caloric, cut și bulk, slăbit fără să pierzi mușchi. Cu cifre, nu cu „mănâncă curat”.',
     gradient: 'from-yellow-500/20 to-orange-500/20',
     border: 'border-yellow-500/30',
     iconColor: 'text-yellow-400',
     iconBg: 'bg-yellow-500/10',
   },
   {
-    icon: Gift,
-    title: '100% Gratuit',
+    icon: Salad,
+    title: 'Nutriție',
     description:
-      'Nu vindem date, nu avem paywall. Tool-urile noastre sunt și vor rămâne gratuite',
+      'Proteine, macronutrienți, meal prep și valori nutriționale pentru alimentele pe care le găsești în România.',
     gradient: 'from-green-500/20 to-emerald-500/20',
     border: 'border-green-500/30',
     iconColor: 'text-green-400',
     iconBg: 'bg-green-500/10',
   },
   {
-    icon: Target,
-    title: 'Personalizat, nu generic',
+    icon: Pill,
+    title: 'Suplimente',
     description:
-      'Nu îți dăm un plan standard. Fiecare calcul, fiecare program e generat pentru profilul tău specific',
+      'Ce are dovezi în spate și ce e doar marketing: creatină, whey, omega-3, dar și boosterele de testosteron.',
     gradient: 'from-purple-500/20 to-pink-500/20',
     border: 'border-purple-500/30',
     iconColor: 'text-purple-400',
@@ -93,10 +87,10 @@ const stats = [
 export default function DesprePage() {
   return (
     <div className="min-h-screen bg-slate-950 text-white">
-      {/* JSON-LD Organization Schema */}
+      {/* JSON-LD ProfilePage + Person */}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(orgSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(profileSchema) }}
       />
 
       {/* Hero Section */}
@@ -106,14 +100,15 @@ export default function DesprePage() {
         <div className="max-w-4xl mx-auto px-4 text-center relative">
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-sm text-slate-400 mb-6">
             <Dumbbell className="h-4 w-4 text-blue-400" />
-            <span>Echipa GymBro</span>
+            <span>Autorul GymBro.ro</span>
           </div>
           <h1 className="text-4xl md:text-6xl font-bold mb-6 bg-gradient-to-r from-blue-400 via-purple-400 to-blue-300 bg-clip-text text-transparent">
-            Cine suntem?
+            Salut, sunt Dan
           </h1>
           <p className="text-lg md:text-xl text-slate-300 max-w-2xl mx-auto leading-relaxed">
-            O echipă de pasionați care cred că accesul la informații corecte despre fitness
-            nu ar trebui să fie un privilegiu — ci un drept.
+            Amator de bodybuilding, dieting, nutriție și suplimente. Merg la sală de peste
+            10 ani, iar aici scriu ce am învățat: ce funcționează, ce e doar marketing și
+            cum îți calculezi singur caloriile.
           </p>
         </div>
       </section>
@@ -123,18 +118,21 @@ export default function DesprePage() {
         <div className="max-w-4xl mx-auto px-4">
           <div className="bg-white/5 border border-white/10 rounded-2xl p-8 md:p-12">
             <h2 className="text-2xl md:text-3xl font-bold mb-8 text-center bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">
-              Misiunea noastră
+              De ce GymBro.ro
             </h2>
             <div className="space-y-6 text-slate-300 text-base md:text-lg leading-relaxed">
               <p>
-                GymBro.ro a fost creat dintr-o frustrare simplă: informațiile despre fitness
-                în română erau ori incomplete, ori pline de mituri, ori ascunse în spatele unor
-                abonamente scumpe. Am vrut să schimbăm asta.
+                GymBro.ro e proiectul meu personal. Nu sunt antrenor certificat și nici medic:
+                sunt un amator care se antrenează de peste 10 ani și care citește mult despre
+                bodybuilding, dieting, nutriție și suplimente.
               </p>
               <p>
-                Suntem o echipă de pasionați de fitness, nutriție și tehnologie, cu peste 10 ani
-                de experiență combinată în domeniu. Credem că fiecare român merită acces la
-                informații corecte, bazate pe știință, complet gratuit.
+                Aici pun ce folosesc și eu: calculatoare de calorii și macronutrienți, programe
+                de antrenament, valori nutriționale pentru alimentele din România și păreri
+                sincere despre suplimente, inclusiv despre cele care nu merită banii.
+              </p>
+              <p>
+                Totul e gratuit și fără cont.
               </p>
             </div>
           </div>
@@ -145,7 +143,7 @@ export default function DesprePage() {
       <section className="py-16">
         <div className="max-w-5xl mx-auto px-4">
           <h2 className="text-2xl md:text-3xl font-bold mb-12 text-center">
-            De ce <span className="bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">GymBro</span>?
+            Despre ce <span className="bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">scriu</span>
           </h2>
           <div className="grid md:grid-cols-2 gap-6">
             {features.map((feature) => (
@@ -169,13 +167,19 @@ export default function DesprePage() {
         <div className="max-w-4xl mx-auto px-4">
           <div className="bg-gradient-to-br from-blue-600/10 to-purple-600/10 border border-blue-500/20 rounded-2xl p-8 md:p-12">
             <h2 className="text-2xl md:text-3xl font-bold mb-6 text-center">
-              Metodologia noastră
+              Cum lucrez
             </h2>
             <p className="text-slate-300 text-base md:text-lg leading-relaxed text-center max-w-3xl mx-auto">
-              Folosim formule validate științific: BMR cu ecuația Mifflin-St Jeor (cea mai precisă
-              pentru populația generală), TDEE cu factorii de activitate standard, distribuție
-              macronutrienți adaptată obiectivului tău. Programele de antrenament respectă
-              principiile de periodizare liniară și progressive overload din literatura de specialitate.
+              Calculatoarele folosesc formule cunoscute: BMR cu ecuația Mifflin-St Jeor, TDEE cu
+              factorii de activitate standard și macronutrienți adaptați obiectivului. Programele
+              de antrenament se bazează pe progresie și volum controlat. Când scriu despre
+              suplimente, mă uit la studii, nu la eticheta producătorului. Dacă găsești o
+              greșeală, <Link href="/contact" className="underline text-blue-300 hover:text-blue-200">scrie-mi</Link> și o corectez.
+            </p>
+            <p className="mt-6 text-sm text-slate-400 leading-relaxed text-center max-w-3xl mx-auto">
+              Informațiile de pe GymBro.ro sunt educaționale și nu înlocuiesc sfatul unui medic sau
+              nutriționist, mai ales dacă ai o afecțiune, iei medicamente sau vrei să iei suplimente
+              cu efect hormonal.
             </p>
           </div>
         </div>
@@ -185,7 +189,7 @@ export default function DesprePage() {
       <section className="py-16">
         <div className="max-w-4xl mx-auto px-4">
           <h2 className="text-2xl md:text-3xl font-bold mb-12 text-center">
-            Cifrele noastre
+            Ce găsești pe site
           </h2>
           <div className="grid grid-cols-3 gap-6">
             {stats.map((stat) => (
@@ -211,7 +215,7 @@ export default function DesprePage() {
               Gata să începi?
             </h2>
             <p className="text-slate-400 mb-8 text-base md:text-lg">
-              Folosește tool-urile noastre gratuite și ia-ți fitnesul în propriile mâini.
+              Calculează-ți caloriile sau generează-ți un program de antrenament. Durează un minut.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link

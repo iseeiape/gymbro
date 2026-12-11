@@ -116,14 +116,10 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
               cssSelector: ['.article-headline', '.article-summary', 'h2', 'h3'],
             },
             author: {
-              '@type': 'Organization',
-              name: 'Echipa GymBro',
+              '@type': 'Person',
+              '@id': 'https://gymbro.ro/despre#dan',
+              name: post.author,
               url: 'https://gymbro.ro/despre',
-              logo: {
-                '@type': 'ImageObject',
-                url: 'https://gymbro.ro/logo.png',
-              },
-              knowsAbout: ['fitness', 'nutriție', 'antrenament', 'calculul caloriilor'],
             },
             publisher: {
               '@type': 'Organization',
@@ -193,6 +189,13 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
             <h1 className="article-headline text-2xl md:text-4xl font-bold mb-4 leading-tight">{post.title}</h1>
             
             <div className="flex flex-wrap items-center justify-center gap-4 text-sm text-slate-400">
+              <span>
+                de{' '}
+                <Link href="/despre" rel="author" className="text-slate-200 hover:text-white underline-offset-4 hover:underline">
+                  {post.author}
+                </Link>
+              </span>
+              <span>•</span>
               <span className="flex items-center gap-1">
                 <Calendar className="h-4 w-4" /> {formattedDate}
               </span>
