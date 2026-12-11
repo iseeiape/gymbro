@@ -1,10 +1,13 @@
 import type { Metadata } from 'next'
 import { Bot, Salad, Dumbbell, Pill, Clock } from 'lucide-react'
+import Link from 'next/link'
+import { CHAT_ENABLED } from '@/lib/features'
 
 export const metadata: Metadata = {
   title: 'GymBro AI | Asistent Fitness în Română - GymBro.ro',
   description: 'Întreabă GymBro AI orice despre fitness, nutriție și antrenament. Asistent AI gratuit în română, disponibil 24/7.',
   alternates: { canonical: 'https://gymbro.ro/gymbro-ai' },
+  ...(CHAT_ENABLED ? {} : { robots: { index: false, follow: true } }),
 }
 
 const features = [
@@ -35,6 +38,23 @@ const features = [
 ]
 
 export default function GymBroAIPage() {
+  if (!CHAT_ENABLED) {
+    return (
+      <main className="min-h-screen bg-slate-950 text-white flex items-center px-4">
+        <div className="max-w-xl mx-auto text-center py-24">
+          <Bot className="h-12 w-12 mx-auto text-slate-500 mb-6" />
+          <h1 className="text-3xl font-bold mb-4">GymBro AI e în pauză</h1>
+          <p className="text-slate-400 mb-8">
+            Asistentul nu e disponibil momentan. Până revine, calculatoarele și ghidurile de pe site îți răspund la majoritatea întrebărilor.
+          </p>
+          <div className="flex flex-col sm:flex-row gap-3 justify-center">
+            <Link href="/calculator" className="px-5 py-3 rounded-xl bg-blue-600 hover:bg-blue-500 font-semibold">Calculator calorii</Link>
+            <Link href="/blog" className="px-5 py-3 rounded-xl border border-white/15 hover:bg-white/5">Ghiduri</Link>
+          </div>
+        </div>
+      </main>
+    )
+  }
   return (
     <main className="min-h-screen bg-slate-950 text-white">
       {/* Hero */}

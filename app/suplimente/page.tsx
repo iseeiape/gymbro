@@ -1,14 +1,15 @@
 "use client";
 
-import { useState, useMemo } from "react";
-import { Search, Star, ShoppingCart, ExternalLink, Filter, X, CheckCircle, AlertTriangle } from "lucide-react";
+import { useState, useMemo, useEffect } from "react";
+import { Search, ShoppingCart, ExternalLink, Filter, X, CheckCircle, AlertTriangle } from "lucide-react";
 import Image from "next/image";
 import { supplements, type Supplement, type PriceEntry } from "./data";
+import { affiliateUrl, isAffiliate, outboundRel, trackOutbound } from "@/lib/affiliate";
 
 type Category = 'toate' | 'proteina' | 'creatina' | 'bcaa' | 'omega3' | 'vitamine' | 'preworkout' | 'alte';
 type Goal = 'toate' | 'bulk' | 'cut' | 'sanatate' | 'forta';
-type Store = 'toate' | 'Myprotein' | 'eMAG' | 'iHerb' | 'Olimp' | 'allnutrition';
-type SortBy = 'cheapest' | 'rating' | 'popular' | 'gymbro';
+type Store = string;
+type SortBy = 'cheapest' | 'gymbro';
 
 const categoryLabels: Record<Category, string> = {
   toate: 'Toate',
@@ -36,24 +37,15 @@ const goalEmojis: Record<string, string> = {
   forta: '⚡',
 };
 
-function StarRating({ rating }: { rating: number }) {
-  return (
-    <div className="flex items-center gap-0.5">
-      {[1, 2, 3, 4, 5].map((star) => (
-        <Star
-          key={star}
-          className={`h-3.5 w-3.5 ${
-            star <= Math.floor(rating)
-              ? 'text-yellow-400 fill-yellow-400'
-              : star - 0.5 <= rating
-              ? 'text-yellow-400 fill-yellow-400/50'
-              : 'text-slate-600'
-          }`}
-        />
-      ))}
-    </div>
-  );
-}
+const allStores = Array.from(new Set(supplements.flatMap((s) => s.prices.map((p) => p.store)))).sort();
+const anyAffiliate = supplements.some((s) => s.prices.some((p) => isAffiliate(p.url)));
+const pricesChecked = supplements
+  .flatMap((s) => s.prices.map((p) => p.lastUpdated))
+  .sort()
+  .at(-1) ?? '';
+const pricesCheckedLabel = pricesChecked
+  ? new Date(pricesChecked + 'T12:00:00Z').toLocaleDateString('ro-RO', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
+  : '';
 
 function getLowestPrice(prices: PriceEntry[]): number {
   return Math.min(...prices.filter((p) => p.inStock).map((p) => p.price));
@@ -95,13 +87,6 @@ function SupplementCard({ supplement }: { supplement: Supplement }) {
 
       {/* Content */}
       <div className="p-4 flex flex-col flex-1 gap-3">
-        {/* Rating + Reviews */}
-        <div className="flex items-center gap-2">
-          <StarRating rating={supplement.rating} />
-          <span className="text-sm text-slate-400">{supplement.rating.toFixed(1)}</span>
-          <span className="text-xs text-slate-500">({supplement.reviewCount.toLocaleString()} recenzii)</span>
-        </div>
-
         {/* Description */}
         <p className="text-sm text-slate-400 leading-relaxed">{supplement.description}</p>
 
@@ -146,9 +131,10 @@ function SupplementCard({ supplement }: { supplement: Supplement }) {
               return (
                 <a
                   key={entry.store}
-                  href={entry.url}
+                  href={affiliateUrl(entry.url)}
                   target="_blank"
-                  rel="noopener noreferrer"
+                  rel={outboundRel(entry.url)}
+                  onClick={() => trackOutbound(entry.store, supplement.id)}
                   className={`flex items-center justify-between px-3 py-2 rounded-xl border transition-all hover:scale-[1.01] group ${
                     isCheapest
                       ? 'bg-green-500/20 border-green-500/30 hover:bg-green-500/25'
@@ -190,9 +176,10 @@ function SupplementCard({ supplement }: { supplement: Supplement }) {
 
           {/* Primary CTA */}
           <a
-            href={sortedPrices[0]?.url}
+            href={affiliateUrl(sortedPrices[0]?.url ?? '')}
             target="_blank"
-            rel="noopener noreferrer"
+            rel={outboundRel(sortedPrices[0]?.url ?? '')}
+            onClick={() => trackOutbound(sortedPrices[0]?.store ?? '', supplement.id)}
             className="mt-3 flex items-center justify-center gap-2 w-full py-2.5 rounded-xl bg-gradient-to-r from-blue-500 to-purple-500 text-white font-semibold text-sm hover:from-blue-600 hover:to-purple-600 transition-all shadow-lg hover:shadow-blue-500/25"
           >
             <ShoppingCart className="h-4 w-4" />
@@ -211,6 +198,16 @@ export default function SuplimentePage() {
   const [store, setStore] = useState<Store>('toate');
   const [sortBy, setSortBy] = useState<SortBy>('gymbro');
   const [filtersOpen, setFiltersOpen] = useState(false);
+
+  // linkurile din /quiz-suplimente trimit ?categorie=...
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search).get('categorie');
+    const map: Record<string, Category> = {
+      proteine: 'proteina', proteina: 'proteina', creatina: 'creatina', vitamine: 'vitamine',
+      'pre-workout': 'preworkout', preworkout: 'preworkout', omega3: 'omega3', bcaa: 'bcaa',
+    };
+    if (q && map[q]) setCategory(map[q]);
+  }, []);
 
   const filtered = useMemo(() => {
     let result = [...supplements];
@@ -245,12 +242,10 @@ export default function SuplimentePage() {
     // Sort
     result.sort((a, b) => {
       if (sortBy === 'cheapest') return getLowestPrice(a.prices) - getLowestPrice(b.prices);
-      if (sortBy === 'rating') return b.rating - a.rating;
-      if (sortBy === 'popular') return b.reviewCount - a.reviewCount;
       if (sortBy === 'gymbro') {
         if (a.gymbroRecommended && !b.gymbroRecommended) return -1;
         if (!a.gymbroRecommended && b.gymbroRecommended) return 1;
-        return b.rating - a.rating;
+        return getLowestPrice(a.prices) - getLowestPrice(b.prices);
       }
       return 0;
     });
@@ -297,9 +292,15 @@ export default function SuplimentePage() {
         <div className="flex items-start gap-3 p-4 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-300 text-sm mb-6">
           <AlertTriangle className="h-5 w-5 flex-shrink-0 mt-0.5" />
           <span>
-            <strong>Prețurile sunt actualizate săptămânal.</strong> Verifică prețul final pe site-ul magazinului înainte de cumpărare.
+            <strong>Prețuri orientative, verificate pe {pricesCheckedLabel}.</strong> Pot fi diferite azi: prețul final e cel din magazin.
           </span>
         </div>
+
+        {anyAffiliate && (
+          <p className="text-center text-xs text-slate-500 -mt-3 mb-6">
+            Conține linkuri de afiliere (marcate cu rel=&quot;sponsored&quot;). Detalii în josul paginii.
+          </p>
+        )}
 
         {/* Stats Bar */}
         <div className="flex flex-wrap items-center gap-4 justify-center text-sm text-slate-500 mb-8">
@@ -310,10 +311,10 @@ export default function SuplimentePage() {
           <span className="text-slate-700">•</span>
           <span className="flex items-center gap-1.5">
             <CheckCircle className="h-4 w-4 text-green-500" />
-            <strong className="text-slate-300">{totalStores} magazine</strong> monitorizate
+            <strong className="text-slate-300">{totalStores} magazine</strong>
           </span>
           <span className="text-slate-700">•</span>
-          <span>Actualizat <strong className="text-slate-300">19 Mar 2026</strong></span>
+          <span>Prețuri din <strong className="text-slate-300">{pricesCheckedLabel}</strong></span>
         </div>
 
         {/* Search + Filters */}
@@ -405,7 +406,7 @@ export default function SuplimentePage() {
                 onChange={(e) => setStore(e.target.value as Store)}
                 className="w-full px-3 py-2.5 rounded-xl bg-white/5 border border-white/10 text-white text-sm focus:outline-none focus:border-blue-500/50 transition-all appearance-none cursor-pointer"
               >
-                {(['toate', 'Myprotein', 'eMAG', 'iHerb', 'Olimp', 'allnutrition'] as Store[]).map((s) => (
+                {(['toate', ...allStores] as Store[]).map((s) => (
                   <option key={s} value={s} className="bg-slate-900">
                     {s === 'toate' ? 'Toate magazinele' : s}
                   </option>
@@ -423,8 +424,6 @@ export default function SuplimentePage() {
               >
                 <option value="gymbro" className="bg-slate-900">⭐ GymBro Picks</option>
                 <option value="cheapest" className="bg-slate-900">💰 Cel mai ieftin</option>
-                <option value="rating" className="bg-slate-900">⭐ Rating</option>
-                <option value="popular" className="bg-slate-900">🔥 Populare</option>
               </select>
             </div>
           </div>
@@ -475,11 +474,13 @@ export default function SuplimentePage() {
           </div>
         )}
 
-        {/* Affiliate Disclaimer */}
-        <div className="p-4 rounded-xl bg-white/3 border border-white/5 text-center text-sm text-slate-500 mt-8">
-          <span className="text-slate-400 font-medium">Transparență:</span>{' '}
-          GymBro.ro participă în programe de afiliere. Dacă cumperi prin linkurile noastre, primim un mic comision fără cost suplimentar pentru tine. Asta ne ajută să menținem serviciul gratuit. Mulțumim! 🙏
-        </div>
+        {/* Affiliate Disclaimer: apare doar când există efectiv linkuri afiliate */}
+        {anyAffiliate && (
+          <div className="p-4 rounded-xl bg-white/3 border border-white/5 text-center text-sm text-slate-500 mt-8">
+            <span className="text-slate-400 font-medium">Transparență:</span>{' '}
+            Unele linkuri de pe această pagină sunt linkuri de afiliere: dacă cumperi prin ele, GymBro.ro primește un mic comision, fără cost suplimentar pentru tine. Recomandările nu depind de comision.
+          </div>
+        )}
       </div>
     </div>
   );

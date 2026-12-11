@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { CHAT_ENABLED } from "@/lib/features";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { Menu, X, Calculator, Dumbbell, Utensils, BookOpen, Home, Info, ShoppingCart, Bot, HelpCircle } from "lucide-react";
@@ -10,7 +11,7 @@ const navItems = [
   { name: "Calculator", href: "/calculator", icon: Calculator },
   { name: "Programe", href: "/program-antrenament", icon: Dumbbell },
   { name: "Meal Prep", href: "/meal-prep", icon: Utensils },
-  { name: "AI Chat 🤖", href: "/gymbro-ai", icon: Bot },
+  ...(CHAT_ENABLED ? [{ name: "AI Chat 🤖", href: "/gymbro-ai", icon: Bot }] : []),
   { name: "Deals 🔥", href: "/suplimente", icon: ShoppingCart },
   { name: "Quiz 🎯", href: "/quiz-suplimente", icon: HelpCircle },
   { name: "Blog", href: "/blog", icon: BookOpen },

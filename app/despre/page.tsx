@@ -1,5 +1,8 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { getAllPosts } from '@/lib/mdx'
+import { alimentPages } from '../alimente/data'
+import { exercisePages } from '../exercitii/data'
 import { FlaskConical, Flag, Gift, Target, Calculator, Dumbbell } from 'lucide-react'
 
 export const metadata: Metadata = {
@@ -80,10 +83,11 @@ const features = [
   },
 ]
 
+// Cifre calculate din conținutul real al site-ului, nu scrise de mână
 const stats = [
-  { value: '25+', label: 'Ghiduri complete' },
-  { value: '6', label: 'Tool-uri gratuite' },
-  { value: '2026', label: 'Actualizat' },
+  { value: String(getAllPosts().length), label: 'Articole și ghiduri' },
+  { value: String(alimentPages.length), label: 'Alimente cu valori nutriționale' },
+  { value: String(exercisePages.length), label: 'Pagini de exerciții' },
 ]
 
 export default function DesprePage() {

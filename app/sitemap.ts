@@ -3,6 +3,7 @@ import { getAllPosts } from "@/lib/mdx";
 import { exercisePages } from "./exercitii/data";
 import { alimentPages } from "./alimente/data";
 import { dietPages } from "./diete/data";
+import { CHAT_ENABLED } from "@/lib/features";
 
 const baseUrl = "https://gymbro.ro";
 
@@ -23,7 +24,6 @@ const staticPaths = [
   "/progress",
   "/suplimente",
   "/quiz-suplimente",
-  "/gymbro-ai",
   "/blog",
   "/exercitii",
   "/alimente",
@@ -77,5 +77,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...dietPages.map((p) => ({ url: `${baseUrl}/diete/${p.slug}` })),
   ];
 
-  return [...staticUrls, ...blogUrls, ...programmatic];
+  const chatUrl: MetadataRoute.Sitemap = CHAT_ENABLED ? [{ url: `${baseUrl}/gymbro-ai` }] : [];
+
+  return [...staticUrls, ...chatUrl, ...blogUrls, ...programmatic];
 }

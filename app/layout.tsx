@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import ClientHeader from "./components/ClientHeader";
 import { GymBroChat } from "./components/GymBroChat";
+import { CHAT_ENABLED } from "@/lib/features";
 import FooterBanner from "./components/FooterBanner";
 import ExitIntentPopup from "./components/ExitIntentPopup";
 import CookieConsent from "./components/CookieConsent";
@@ -123,7 +124,7 @@ export default function RootLayout({
         {children}
         <FooterBanner />
         <ExitIntentPopup />
-        <GymBroChat />
+        {CHAT_ENABLED && <GymBroChat />}
         <CookieConsent />
       </body>
     </html>
