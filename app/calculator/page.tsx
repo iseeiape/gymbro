@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { calculateCalories, type Goal } from "@/lib/calories";
 import { Calculator, ChevronRight, RotateCcw, Flame, Target, TrendingUp, Download, Check } from "lucide-react";
 import Link from "next/link";
 import { ViralLoop } from "../components/ViralLoop";
@@ -28,6 +29,21 @@ export default function CalorieCalculator() {
   });
 
   const [results, setResults] = useState<Results | null>(null);
+
+  // Precompletare din calculatorul de pe homepage (?sex=&age=&kg=&cm=&act=&goal=)
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search);
+    if (!q.get("kg")) return;
+    setFormData((f) => ({
+      ...f,
+      gender: q.get("sex") === "female" ? "female" : "male",
+      age: q.get("age") ?? f.age,
+      weight: q.get("kg") ?? f.weight,
+      height: q.get("cm") ?? f.height,
+      activity: q.get("act") ?? f.activity,
+      goal: ["lose", "maintain", "gain"].includes(q.get("goal") ?? "") ? (q.get("goal") as string) : f.goal,
+    }));
+  }, []);
   const [loading, setLoading] = useState(false);
 
   const calculate = (e: React.FormEvent) => {
@@ -35,54 +51,21 @@ export default function CalorieCalculator() {
     setLoading(true);
     
     setTimeout(() => {
-      const age = parseInt(formData.age);
       const weight = parseFloat(formData.weight);
-      const height = parseFloat(formData.height);
-      const activity = parseFloat(formData.activity);
-
-      // Mifflin-St Jeor Equation
-      let bmr = 0;
-      if (formData.gender === "male") {
-        bmr = (10 * weight) + (6.25 * height) - (5 * age) + 5;
-      } else {
-        bmr = (10 * weight) + (6.25 * height) - (5 * age) - 161;
-      }
-
-      const tdee = Math.round(bmr * activity);
-      
-      // Adjust based on goal
-      let targetCalories = tdee;
-      if (formData.goal === "lose") targetCalories = tdee - 500;
-      if (formData.goal === "gain") targetCalories = tdee + 500;
-
-      // Calculate macros based on goal
-      let macros = { protein: 0, carbs: 0, fats: 0 };
-      
-      if (formData.goal === "lose") {
-        // High protein for cutting
-        macros.protein = Math.round((targetCalories * 0.4) / 4);
-        macros.carbs = Math.round((targetCalories * 0.3) / 4);
-        macros.fats = Math.round((targetCalories * 0.3) / 9);
-      } else if (formData.goal === "gain") {
-        // High carbs for bulking
-        macros.protein = Math.round((targetCalories * 0.3) / 4);
-        macros.carbs = Math.round((targetCalories * 0.5) / 4);
-        macros.fats = Math.round((targetCalories * 0.2) / 9);
-      } else {
-        // Balanced for maintenance
-        macros.protein = Math.round((targetCalories * 0.3) / 4);
-        macros.carbs = Math.round((targetCalories * 0.4) / 4);
-        macros.fats = Math.round((targetCalories * 0.3) / 9);
-      }
-
-      // Water intake (35ml per kg)
-      const water = Math.round(weight * 35);
+      const r = calculateCalories({
+        sex: formData.gender === "male" ? "male" : "female",
+        age: parseInt(formData.age),
+        weight,
+        height: parseFloat(formData.height),
+        activity: parseFloat(formData.activity),
+        goal: formData.goal as Goal,
+      });
 
       setResults({
-        bmr: Math.round(bmr),
-        tdee: targetCalories,
-        macros,
-        water,
+        bmr: r.bmr,
+        tdee: r.target,
+        macros: r.macros,
+        water: r.water,
       });
       setLoading(false);
     }, 1000);
